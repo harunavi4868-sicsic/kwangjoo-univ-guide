@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gwangju Univ</string>
+    <string name="title_activity_main">Gwangju Univ</string>
+    <string name="package_name">com.gwangju.studyguide</string>
+    <string name="custom_url_scheme">com.gwangju.studyguide</string>
+</resources>

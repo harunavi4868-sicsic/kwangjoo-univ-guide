@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GU Admin — 광주대학교 유학가이드 관리자</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ===== 로그인 화면 ===== -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-badge">GU</div>
+      <h1>광주대학교 Admin</h1>
+      <p class="login-sub">유학 가이드 관리자 콘솔</p>
+    </div>
+    <form id="login-form" class="login-form">
+      <label class="form-field">
+        <span>아이디</span>
+        <input type="text" id="login-id" autocomplete="username" required placeholder="admin">
+      </label>
+      <label class="form-field">
+        <span>비밀번호</span>
+        <input type="password" id="login-pw" autocomplete="current-password" required placeholder="••••••">
+      </label>
+      <button type="submit" class="btn-primary btn-block">
+        <i class="fas fa-sign-in-alt"></i> 로그인
+      </button>
+      <p id="login-error" class="login-error"></p>
+    </form>
+    <p class="login-footer">© 2026 Gwangju University · 내부 테스트용</p>
+  </div>
+</div>
+
+<!-- ===== 메인 관리자 레이아웃 ===== -->
+<div id="admin-shell" class="admin-shell" style="display:none;">
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-badge sm">GU</div>
+        <div>
+          <div class="sidebar-title">GU Admin</div>
+          <div class="sidebar-sub">v1.0</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-item" data-route="dashboard"><i class="fas fa-chart-line"></i> 대시보드</a>
+      <a href="#notices" class="nav-item" data-route="notices"><i class="fas fa-bullhorn"></i> 공지사항</a>
+      <a href="#applications" class="nav-item" data-route="applications"><i class="fas fa-file-alt"></i> 입학신청 <span class="badge-count" id="nav-apps-count"></span></a>
+      <a href="#qna" class="nav-item" data-route="qna"><i class="fas fa-comments"></i> QnA 관리 <span class="badge-count" id="nav-qna-count"></span></a>
+      <a href="#faq" class="nav-item" data-route="faq"><i class="fas fa-question-circle"></i> FAQ 관리</a>
+      <a href="#inquiries" class="nav-item" data-route="inquiries"><i class="fas fa-phone"></i> 상담문의 <span class="badge-count" id="nav-inq-count"></span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="storage-indicator" id="storage-indicator">
+        <i class="fas fa-database"></i> <span id="storage-label">LocalStorage</span>
+      </div>
+      <button class="btn-logout" id="btn-logout"><i class="fas fa-sign-out-alt"></i> 로그아웃</button>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h2 id="page-title">대시보드</h2>
+        <p id="page-sub" class="page-sub">오늘의 현황을 한눈에</p>
+      </div>
+      <div class="topbar-right">
+        <span class="admin-user"><i class="fas fa-user-shield"></i> admin</span>
+      </div>
+    </header>
+    <div class="content-area" id="content-area">
+      <!-- 라우터가 여기에 내용 주입 -->
+    </div>
+  </main>
+</div>
+
+<!-- ===== Toast 컨테이너 ===== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===== 확인 모달 ===== -->
+<div id="confirm-modal" class="modal" style="display:none;">
+  <div class="modal-backdrop"></div>
+  <div class="modal-card">
+    <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3 id="confirm-title">확인</h3>
+    <p id="confirm-message">정말 진행하시겠습니까?</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="confirm-cancel">취소</button>
+      <button class="btn-danger" id="confirm-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 범용 모달 ===== -->
+<div id="form-modal" class="modal" style="display:none;">
+  <div class="modal-backdrop"></div>
+  <div class="modal-card modal-lg">
+    <div class="modal-header">
+      <h3 id="form-modal-title">편집</h3>
+      <button class="btn-icon" id="form-modal-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="form-modal-body"></div>
+    <div class="modal-actions" id="form-modal-actions"></div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/admin-config.js"></script>
+<script src="js/admin-data.js"></script>
+<script src="js/admin-ui.js"></script>
+<script src="js/admin-auth.js"></script>
+<script src="js/admin-router.js"></script>
+<script src="js/admin-dashboard.js"></script>
+<script src="js/admin-notices.js"></script>
+<script src="js/admin-applications.js"></script>
+<script src="js/admin-qna.js"></script>
+<script src="js/admin-faq.js"></script>
+<script src="js/admin-inquiries.js"></script>
+<script src="js/admin-main.js"></script>
+</body>
+</html>

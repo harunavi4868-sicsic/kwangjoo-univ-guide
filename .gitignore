@@ -1,0 +1,46 @@
+# Node modules (특히 apk-build 안의 거대한 node_modules)
+node_modules/
+**/node_modules/
+
+# Capacitor / Android 빌드 산출물
+apk-build/android/app/build/
+apk-build/android/.gradle/
+apk-build/android/build/
+apk-build/android/app/release/
+apk-build/android/app/debug/
+apk-build/android/.idea/
+apk-build/android/local.properties
+*.apk
+*.aab
+*.keystore
+
+# Capacitor 캐시
+apk-build/.capacitor-output.json
+
+# Netlify 로컬 상태 (Site ID — 신규 계정으로 옮길 때 충돌 방지)
+.netlify/
+
+# Local env / secrets
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# 임시 / 캡처 파일
+screen_*.png
+test-results/
+*.tmp
+*.temp
+
+# Service worker dev 캐시
+sw.cache/
+
+# IDE
+.vscode/
+.idea/
+*.iml

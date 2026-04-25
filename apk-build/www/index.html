@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>光州大学 留学指南 | 광주대학교 유학 가이드</title>
+  <!-- Open Graph / 카카오톡 미리보기 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="광주대학교 유학 가이드 | Gwangju University">
+  <meta property="og:description" content="TOPIK 장학금 최대 100% 등록금 면제 · 기숙사 우선배정 · 연 4회 모집">
+  <meta property="og:image" content="https://gwangju-univ-guide.netlify.app/assets/og-image.png">
+  <meta property="og:url" content="https://gwangju-univ-guide.netlify.app">
+  <meta property="og:site_name" content="Gwangju University Study Abroad">
+  <meta property="og:locale" content="ko_KR">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="광주대학교 유학 가이드">
+  <meta name="twitter:description" content="TOPIK 장학금 최대 100% · 기숙사 우선배정 · 연 4회 모집">
+  <meta name="twitter:image" content="https://gwangju-univ-guide.netlify.app/assets/og-image.png">
+  <!-- 일반 SEO -->
+  <meta name="description" content="광주대학교 외국인 유학생 모집 가이드 - TOPIK 장학금 최대 100%, 기숙사 우선배정, 연 4회 모집">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pc-landing.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6b0015">
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ==================== 가로화면 차단 오버레이 (모바일/태블릿) ==================== -->
+<div id="rotate-overlay">
+  <div class="rotate-icon">📱</div>
+  <div class="rotate-msg">
+    请竖屏使用<br>
+    세로 화면으로 보세요<br>
+    Please rotate to portrait
+  </div>
+  <div class="rotate-sub">光州大学 留学指南 · 광주대학교 유학가이드</div>
+</div>
+
+<!-- ==================== PC 랜딩 페이지 (데스크톱 전용) ==================== -->
+<div id="pc-landing">
+  <!-- PC 헤더 -->
+  <header class="pc-header">
+    <div class="pc-header-inner">
+      <div class="pc-logo">
+        <div class="pc-logo-mark"><img src="assets/icons/gu-logo-zh.png" alt="GU" class="pc-logo-img" id="pc-logo-img"></div>
+        <div>
+          <div class="pc-logo-sub">Study Abroad Guide</div>
+        </div>
+      </div>
+      <nav class="pc-nav">
+        <a href="https://www.gwangju.ac.kr/" target="_blank" data-i18n="footerGU">光州大学官网</a>
+        <a href="https://ie.gwangju.ac.kr/" target="_blank" data-i18n="footerIE">国际合作处</a>
+        <div class="lang-selector pc-lang">
+          <button class="lang-btn active" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="ko">한국어</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PC 히어로 배너 -->
+  <section class="pc-hero">
+    <div class="pc-hero-bg"></div>
+    <div class="pc-hero-content">
+      <div class="pc-hero-text">
+        <div class="pc-hero-badge"><i class="fas fa-medal"></i> <span data-i18n="schoolBadge">教育国际化认证大学</span></div>
+        <h1 class="pc-hero-title" data-i18n="heroTitle">欢迎来到光州大学！</h1>
+        <p class="pc-hero-desc" data-i18n="heroDesc">韩国性价比最高的4年制大学<br>TOPIK奖学金最高100%免学费</p>
+        <div class="pc-hero-stats">
+          <div class="pc-stat"><span class="pc-stat-val">300+</span><span class="pc-stat-label" data-i18n="pcStatStudents">在校留学生</span></div>
+          <div class="pc-stat-divider"></div>
+          <div class="pc-stat"><span class="pc-stat-val">100%</span><span class="pc-stat-label" data-i18n="pcStatSchol">最高奖学金</span></div>
+          <div class="pc-stat-divider"></div>
+          <div class="pc-stat"><span class="pc-stat-val">45</span><span class="pc-stat-label" data-i18n="pcStatYears">年历史</span></div>
+        </div>
+        <button class="pc-hero-cta" onclick="pcOpenMobile('screen-apply')">
+          <img src="assets/characters/파이팅.png" alt="" class="pc-cta-mascot">
+          <span data-i18n="ctaTitle">入学申请</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      <div class="pc-hero-mascot">
+        <img src="assets/characters/환영.png" alt="GU Mascot" class="pc-mascot-img">
+        <div class="pc-mascot-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PC 공지 롤링 -->
+  <section class="pc-notice-bar">
+    <div class="pc-notice-inner">
+      <span class="pc-notice-badge"><i class="fas fa-bullhorn"></i> <span data-i18n="notice">公告</span></span>
+      <div class="pc-notice-track" id="pc-notice-track"></div>
+    </div>
+  </section>
+
+  <!-- PC 메뉴 그리드 -->
+  <section class="pc-menu-section">
+    <div class="pc-menu-inner">
+      <h2 class="pc-section-title" data-i18n="menuTitle">功能菜单</h2>
+      <div class="pc-menu-grid">
+        <div class="pc-menu-card" onclick="pcOpenMobile('screen-school')" style="--pc-card-accent: #4f46e5;">
+          <img src="assets/characters/안내.png" alt="" class="pc-card-mascot">
+          <div class="pc-card-body">
+            <h3 data-i18n="menu1Title">学校介绍</h3>
+            <p data-i18n="menu1Sub">优势 · 创业 · 特色</p>
+          </div>
+        </div>
+        <div class="pc-menu-card" onclick="pcOpenMobile('screen-cost')" style="--pc-card-accent: #ea580c;">
+          <img src="assets/characters/기쁨.png" alt="" class="pc-card-mascot">
+          <div class="pc-card-body">
+            <h3 data-i18n="menu2Title">费用 · 奖学金</h3>
+            <p data-i18n="menu2Sub">计算器 · 与首尔比较</p>
+          </div>
+        </div>
+        <div class="pc-menu-card" onclick="pcOpenMobile('screen-dept')" style="--pc-card-accent: #16a34a;">
+          <img src="assets/characters/공부.png" alt="" class="pc-card-mascot">
+          <div class="pc-card-body">
+            <h3 data-i18n="menu3Title">专业介绍</h3>
+            <p data-i18n="menu3Sub">视频 · 官网链接</p>
+          </div>
+        </div>
+        <div class="pc-menu-card" onclick="pcOpenMobile('screen-campus')" style="--pc-card-accent: #e11d48;">
+          <img src="assets/characters/학교앞에서.png" alt="" class="pc-card-mascot">
+          <div class="pc-card-body">
+            <h3 data-i18n="menu4Title">校园 · 宿舍</h3>
+            <p data-i18n="menu4Sub">设施 · 生活</p>
+          </div>
+        </div>
+        <div class="pc-menu-card" onclick="pcOpenMobile('screen-career')" style="--pc-card-accent: #0284c7;">
+          <img src="assets/characters/졸업.png" alt="" class="pc-card-mascot">
+          <div class="pc-card-body">
+            <h3 data-i18n="menu5Title">就业 · 创业</h3>
+            <p data-i18n="menu5Sub">支援中心 · 公告</p>
+          </div>
+        </div>
+        <div class="pc-menu-card" onclick="pcOpenMobile('screen-qna')" style="--pc-card-accent: #9333ea;">
+          <img src="assets/characters/돋보기.png" alt="" class="pc-card-mascot">
+          <div class="pc-card-body">
+            <h3>Q&A</h3>
+            <p data-i18n="menu6Sub">FAQ · 在校生解答</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PC 연락처 푸터 -->
+  <footer class="pc-footer">
+    <div class="pc-footer-inner">
+      <div class="pc-footer-contact">
+        <div class="pc-footer-item"><i class="fas fa-phone"></i> 中国咨询: +82-62-670-2855</div>
+        <div class="pc-footer-item"><i class="fas fa-phone"></i> 한국 (Korea): +82-62-670-2779</div>
+        <div class="pc-footer-item"><i class="fas fa-envelope"></i> china@gwangju.ac.kr</div>
+      </div>
+      <div class="pc-footer-links">
+        <a href="https://www.gwangju.ac.kr/" target="_blank">光州大学</a>
+        <a href="https://ie.gwangju.ac.kr/" target="_blank">国际合作处</a>
+        <a href="https://ie.gwangju.ac.kr/page/?site=gw_ie&mn=1421" target="_blank">ADMISSION</a>
+      </div>
+      <p class="pc-footer-copy">&copy; 2026 Gwangju University International Affairs. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== 모바일 오버레이 (PC에서 메뉴 클릭 시) ==================== -->
+<div id="mobile-overlay" class="mobile-overlay" onclick="closeMobileOverlay(event)">
+  <div class="mobile-overlay-inner">
+    <button class="mobile-overlay-close" onclick="closeMobileFrame()"><i class="fas fa-times"></i></button>
+    <div class="mobile-phone-frame">
+      <div class="phone-notch"></div>
+      <!-- app-wrapper가 여기 안으로 이동됨 (JS에서 처리) -->
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 앱 래퍼 (모바일 / PC 오버레이 공용) ==================== -->
+<div id="app-wrapper">
+
+  <!-- ==================== 홈 화면 ==================== -->
+  <div id="screen-home" class="screen active">
+
+    <!-- 헤더 -->
+    <div class="app-header">
+      <div class="header-left">
+        <div class="logo-mark logo-campus">
+          <img src="assets/icons/gu-logo-zh.png" alt="GU" class="mobile-logo-img" id="mobile-logo-img">
+        </div>
+        <div class="header-title-block">
+          <span class="header-subtitle" data-i18n="appSubtitle">留学指南</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- 언어 선택 (중국어/한국어/영어) -->
+        <div class="lang-selector">
+          <button class="lang-btn active" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="ko">한국어</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 공지사항 롤링 배너 -->
+    <div class="notice-banner" id="notice-banner">
+      <div class="notice-badge"><i class="fas fa-bullhorn"></i> <span data-i18n="notice">公告</span></div>
+      <div class="notice-track" id="notice-track">
+        <div class="notice-slide active" data-i18n-notice="notice1">📢 2026学年第2学期外国人特别录取一期招募：2026.05.18~06.05</div>
+        <div class="notice-slide" data-i18n-notice="notice2">🎓 TOPIK 6级可获得100%学费奖学金</div>
+        <div class="notice-slide" data-i18n-notice="notice3">🏠 新入学外国留学生优先分配宿舍</div>
+        <div class="notice-slide" data-i18n-notice="notice4">🌏 荣获教育部国际化能力认证大学称号</div>
+        <div class="notice-slide" data-i18n-notice="notice5">💼 中韩双语课程 — 无需韩语即可直接入学</div>
+      </div>
+      <button class="notice-arrow" id="notice-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- 히어로 배너 (캐릭터 + CTA) -->
+    <div class="hero-banner">
+      <div class="hero-banner-bg"></div>
+      <div class="hero-banner-content">
+        <div class="hero-text">
+          <h1 class="hero-title" data-i18n="heroTitle">欢迎来到光州大学！</h1>
+          <p class="hero-desc" data-i18n="heroDesc">韩国性价比最高的4年制大学<br>TOPIK奖学金最高100%免学费</p>
+          <div class="hero-badges">
+            <span class="hero-badge-item"><i class="fas fa-medal"></i> <span data-i18n="heroBadge1">国际化认证</span></span>
+          </div>
+        </div>
+        <div class="hero-mascot">
+          <img src="assets/characters/환영.png" alt="GU Mascot" class="mascot-img mascot-bounce">
+        </div>
+      </div>
+      <div class="hero-cta-bar" onclick="openScreen('screen-apply')">
+        <div class="hero-cta-left">
+          <img src="assets/characters/파이팅.png" alt="" class="cta-mascot">
+          <div>
+            <div class="hero-cta-title" data-i18n="ctaTitle">入学申请</div>
+            <div class="hero-cta-sub" data-i18n="ctaSub">最高免除100%学费 · 立即申请</div>
+          </div>
+        </div>
+        <div class="hero-cta-right">
+          <div class="cta-badge" data-i18n="ctaBadge">申请</div>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 메인 카테고리 그리드 -->
+    <div class="home-scroll">
+      <div class="section-label" data-i18n="menuTitle">功能菜单</div>
+      <div class="menu-grid">
+
+        <!-- 01 학교소개 -->
+        <div class="menu-card" onclick="openScreen('screen-school')" style="--card-color: #dce4f7;">
+          <div class="card-num">01</div>
+          <div class="card-title" data-i18n="menu1Title">学校介绍</div>
+          <div class="card-sub" data-i18n="menu1Sub">优势 · 创业 · 特色</div>
+          <img src="assets/characters/안내.png" alt="" class="card-mascot">
+        </div>
+
+        <!-- 02 비용·장학금 -->
+        <div class="menu-card" onclick="openScreen('screen-cost')" style="--card-color: #fce8d5;">
+          <div class="card-num">02</div>
+          <div class="card-title" data-i18n="menu2Title">费用 · 奖学金</div>
+          <div class="card-sub" data-i18n="menu2Sub">计算器 · 与首尔比较</div>
+          <img src="assets/characters/기쁨.png" alt="" class="card-mascot">
+        </div>
+
+        <!-- 03 학과안내 -->
+        <div class="menu-card" onclick="openScreen('screen-dept')" style="--card-color: #d4f0dc;">
+          <div class="card-num">03</div>
+          <div class="card-title" data-i18n="menu3Title">专业介绍</div>
+          <div class="card-sub" data-i18n="menu3Sub">视频 · 官网链接</div>
+          <img src="assets/characters/공부.png" alt="" class="card-mascot">
+        </div>
+
+        <!-- 04 캠퍼스 -->
+        <div class="menu-card" onclick="openScreen('screen-campus')" style="--card-color: #fcdde0;">
+          <div class="card-num">04</div>
+          <div class="card-title" data-i18n="menu4Title">校园 · 宿舍</div>
+          <div class="card-sub" data-i18n="menu4Sub">设施 · 生活</div>
+          <img src="assets/characters/학교앞에서.png" alt="" class="card-mascot">
+        </div>
+
+        <!-- 05 취업·창업 -->
+        <div class="menu-card" onclick="openScreen('screen-career')" style="--card-color: #d5ecf7;">
+          <div class="card-num">05</div>
+          <div class="card-title" data-i18n="menu5Title">就业 · 创业</div>
+          <div class="card-sub" data-i18n="menu5Sub">支援中心 · 公告</div>
+          <img src="assets/characters/졸업.png" alt="" class="card-mascot">
+        </div>
+
+        <!-- 06 Q&A -->
+        <div class="menu-card" onclick="openScreen('screen-qna')" style="--card-color: #f0ddf7;">
+          <div class="card-num">06</div>
+          <div class="card-title" data-i18n="menu6Title">Q&A</div>
+          <div class="card-sub" data-i18n="menu6Sub">FAQ · 在校生解答</div>
+          <img src="assets/characters/돋보기.png" alt="" class="card-mascot">
+        </div>
+
+      </div>
+
+      <!-- 하단 CTA -->
+      <div class="bottom-cta" onclick="openScreen('screen-apply')">
+        <img src="assets/characters/응원.png" alt="" class="bottom-cta-mascot">
+        <span data-i18n="applyBtn">提交入学申请</span>
+        <i class="fas fa-chevron-right"></i>
+      </div>
+
+      <!-- 연락처 -->
+      <div class="contact-strip">
+        <a href="tel:+82626702855" class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>中国咨询: +82-62-670-2855</span>
+        </a>
+        <a href="mailto:china@gwangju.ac.kr" class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>china@gwangju.ac.kr</span>
+        </a>
+      </div>
+
+      <!-- 푸터 -->
+      <div class="app-footer">
+        <div class="footer-links">
+          <a href="https://www.gwangju.ac.kr/" target="_blank" data-i18n="footerGU">光州大学官网</a>
+          <span class="footer-divider">|</span>
+          <a href="https://ie.gwangju.ac.kr/" target="_blank" data-i18n="footerIE">国际合作处</a>
+          <span class="footer-divider">|</span>
+          <a href="assets/gu-guide.apk" download class="footer-apk-btn"><i class="fas fa-download"></i> <span data-i18n="footerAPK">APP下载</span></a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Gwangju University. All rights reserved.</p>
+      </div>
+    </div>
+
+  </div><!-- /screen-home -->
+
+
+  <!-- ==================== 01 학교소개 ==================== -->
+  <div id="screen-school" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 data-i18n="menu1Title">학교 소개</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-school"></div>
+  </div>
+
+  <!-- ==================== 02 비용·장학금 ==================== -->
+  <div id="screen-cost" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 data-i18n="menu2Title">비용 · 장학금</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-cost"></div>
+  </div>
+
+  <!-- ==================== 03 학과안내 ==================== -->
+  <div id="screen-dept" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 data-i18n="menu3Title">학과 안내</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-dept"></div>
+  </div>
+
+  <!-- ==================== 04 캠퍼스·기숙사 ==================== -->
+  <div id="screen-campus" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 data-i18n="menu4Title">캠퍼스 · 기숙사</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-campus"></div>
+  </div>
+
+  <!-- ==================== 05 취업·창업 ==================== -->
+  <div id="screen-career" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 data-i18n="menu5Title">취업 · 창업</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-career"></div>
+  </div>
+
+  <!-- ==================== 06 Q&A ==================== -->
+  <div id="screen-qna" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2>Q&A</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-qna"></div>
+  </div>
+
+  <!-- ==================== 입학신청 ==================== -->
+  <div id="screen-apply" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 data-i18n="applyTitle">입학신청</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-apply"></div>
+  </div>
+
+  <!-- ==================== 학과 상세 (학과별 동적) ==================== -->
+  <div id="screen-dept-detail" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-chevron-left"></i></button>
+      <h2 id="dept-detail-title">학과 상세</h2>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body" id="body-dept-detail"></div>
+  </div>
+
+  <!-- ==================== 토스트 메시지 ==================== -->
+  <div id="toast" class="toast"></div>
+
+</div><!-- /app-wrapper -->
+
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

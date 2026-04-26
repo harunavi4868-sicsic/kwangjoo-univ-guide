@@ -187,7 +187,7 @@ function renderSchool() {
   if (!body) return;
 
   const stats = [
-    { val: '300+', label: currentLang === 'zh' ? '在校留学生' : (currentLang === 'en' ? "Int'l Students" : '재학 유학생') },
+    { val: '600+', label: currentLang === 'zh' ? '在校留学生' : (currentLang === 'en' ? "Int'l Students" : '재학 유학생') },
     { val: currentLang === 'zh' ? '最高\n100%' : (currentLang === 'en' ? 'Up to\n100%' : '최대\n100%'), label: currentLang === 'zh' ? '学费减免' : (currentLang === 'en' ? 'Scholarship' : '장학감면') },
     { val: '45', label: currentLang === 'zh' ? '年历史' : (currentLang === 'en' ? 'Years History' : '년 역사') },
     /* 연4회 모집 삭제됨 */

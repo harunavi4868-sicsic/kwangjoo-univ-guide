@@ -478,6 +478,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
 }
 
 /* ==================== 모바일에서는 PC 요소 숨김 ==================== */
+/* 너비 768px 이하면 마우스/터치 무관하게 모바일 뷰 — F12 검수 시에도 모바일 유지 */
 @media (max-width: 768px) {
   #pc-landing { display: none !important; }
   .mobile-overlay { display: none !important; }

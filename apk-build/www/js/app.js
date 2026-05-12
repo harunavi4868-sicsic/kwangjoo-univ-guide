@@ -12,6 +12,11 @@ if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
   document.body.classList.add('force-mobile');
 }
 
+// 검수용 강제 모바일 모드: URL에 ?mobile=1 또는 #mobile 붙이면 화면 너비 무관 모바일 뷰 유지
+if (new URLSearchParams(location.search).get('mobile') === '1' || location.hash === '#mobile') {
+  document.body.classList.add('force-mobile');
+}
+
 // ---------- Portrait Lock ----------
 // 모바일/태블릿: 세로 방향 강제 고정
 (function lockPortrait() {

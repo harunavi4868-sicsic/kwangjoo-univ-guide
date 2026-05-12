@@ -294,7 +294,7 @@ const FACILITIES = [
 const SCHOLARSHIPS = [
   { level: 'TOPIK 없음', levelZh: '无TOPIK', discount: 0, tuition: 527, label: '일반' },
   { level: 'TOPIK 1-2급', levelZh: 'TOPIK 1-2级', discount: 0, tuition: 527, label: '일반' },
-  { level: 'TOPIK 3급', levelZh: 'TOPIK 3级', discount: 60, tuition: Math.round(527 * 0.4), label: '60% 감면' },
+  { level: 'TOPIK 3급', levelZh: 'TOPIK 3级', discount: 40, tuition: Math.round(527 * 0.6), label: '40% 감면' },
   { level: 'TOPIK 4급', levelZh: 'TOPIK 4级', discount: 100, tuition: 0, label: '100% 감면 🎉' },
   { level: 'TOPIK 5급', levelZh: 'TOPIK 5级', discount: 100, tuition: 0, label: '100% 감면 🎉' },
   { level: 'TOPIK 6급', levelZh: 'TOPIK 6级', discount: 100, tuition: 0, label: '100% 감면 🎉' },
@@ -329,8 +329,8 @@ const FAQ_DATA = [
     cat: '장학금',
     q: 'TOPIK 장학금은 자동으로 적용되나요?',
     qZh: 'TOPIK奖学金是自动申请的吗？',
-    a: '네, 자동 적용됩니다! 별도 심사 없이 TOPIK 급수만 제출하면 됩니다. TOPIK 3급 60%, 4급·5급·6급 100% 전액 감면이에요!',
-    aZh: '是的，自动申请！只需提交TOPIK等级证明即可。3级减免60%，4级·5级·6级100%全额免费！',
+    a: '네, 자동 적용됩니다! 별도 심사 없이 TOPIK 급수만 제출하면 됩니다. TOPIK 3급 40%, 4급·5급·6급 100% 전액 감면이에요!',
+    aZh: '是的，自动申请！只需提交TOPIK等级证明即可。3级减免40%，4级·5级·6级100%全额免费！',
     studentAnswer: true,
     answerer: '경영학과 3학년 천메이(중국)'
   },

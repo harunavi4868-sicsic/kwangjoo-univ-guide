@@ -214,3 +214,33 @@ SW 캐시 v14는 미배포 상태. 라이브에 반영하려면 Netlify 배포 �
 - `js/i18n.js` — 6곳
 - `apk-build/www/js/i18n.js` — 6곳 (메인과 동일)
 - `sw.js` — `CACHE_NAME` v14 → v15 (i18n 캐시 무효화)
+
+---
+
+## [18:55] 2026-05-12 광주대 피드백 zip 1차 적용 — 1.png 텍스트 변경 3종 + 8.png ctaBadge
+
+### 지시 내용
+대표님 zip 압축 `광주대 피드백 (1).zip` 안 10장 png 중 즉시 가능한 1번·8번 처리(B안).
+
+### 1.png 적용 사항 (배경색 변경은 색 코드 명확화 후 별도)
+1. TOPIK 3급 감면율 60% → 40% (장학금 계산기 + i18n topik3 + FAQ 답변 + tuition 공식 일관 변경)
+2. 모집 카드 문구 → "어학연수과정 연 4회 / 학부·대학원 년 2회" (3개 언어 + APK 동기화)
+3. 메인 통계 "300+" → "600+" (재학 유학생, 3개 언어 + index.html PC stat + app.js stats 배열 + APK 전체)
+
+### 8.png 적용 사항 — ctaBadge 변경
+한국어 `'신청하기' → '입학신청하기'` / 중국어 `'申请' → '入学申请'` / 영어 `'Apply' → 'Apply Now'` — 메인 + APK 양쪽.
+
+### 파일 변경 (메인 + APK 동기화)
+- `js/i18n.js`, `apk-build/www/js/i18n.js` — adv2Sub(60→40), adv3Sub(새 문구), statStudents(300→600), topik3(60→40), ctaBadge(신청→입학신청)
+- `js/data.js`, `apk-build/www/js/data.js` — SCHOLARSHIPS TOPIK 3급(discount 60→40, tuition 527*0.4→0.6, label 60→40%) + FAQ 답변 60→40
+- `index.html`, `apk-build/www/index.html` — PC stat 300+ → 600+
+- `apk-build/www/js/app.js:194` — stats 배열 val '300+' → '600+'
+- `sw.js` — CACHE_NAME v15 → v16
+
+### 보류 작업 (자료/확인 필요)
+- 1.png 배경색 변경 — 색상 카드 RGB와 hex 코드 불일치 (대표님 정확한 색 코드 확인 필요)
+- 2번 비용·장학금, 6번 Q&A 답변 — 이미지 해상도 낮아 텍스트 가독성 부족
+- 3번 학과 추가, 4번 캠퍼스 사진 — 이미지 zip 자료 필요
+- 5번 외부 링크 — 광주대 일자리플러스/외국인 창업 사이트 URL 필요
+- 7번 등록금 표, 9번 폼 단계, 10번 완료페이지 — 별도 세션에서 진행
+

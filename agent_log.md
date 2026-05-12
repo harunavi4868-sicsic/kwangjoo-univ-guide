@@ -182,3 +182,35 @@ if (new URLSearchParams(location.search).get('mobile') === '1' || location.hash 
 
 ### 배포 필요
 SW 캐시 v14는 미배포 상태. 라이브에 반영하려면 Netlify 배포 필요.
+
+---
+
+## [18:25] 2026-05-12 GitHub 푸시 + Netlify 자동 배포 완료 (commit `ed621ed`)
+
+- Netlify 사이트 `gwangju-univ` (team: haru2026!)는 GitHub 자동 배포 연동됨 → `git push origin main`만으로 자동 빌드/배포
+- push → 1초만에 라이브 반영 확인 (`sw.js` v14, `force-mobile` 패치 모두 라이브 검증 통과)
+- 대표님 검수 통과: `https://gwangju-univ.netlify.app/?mobile=1` 모바일 뷰 영구 고정 작동 ✅
+
+---
+
+## [18:45] 2026-05-12 CTA 텍스트 변경: "입학신청하기" → "상담 신청하기"
+
+### 지시 내용
+대표님 캡쳐 (`20260512_183947.jpg`)에서 분홍 박스 친 2곳 — 상단 CTA 배너 + 하단 플로팅 버튼 — "입학신청하기" → "상담 신청하기" 변경.
+
+### 변경 키 (3개 언어 × 2개 키 = 6쌍, 메인 + APK = 총 12곳)
+| 키 | 위치 | Before → After |
+|---|---|---|
+| `ctaTitle` (zh) | 상단 CTA 배너 제목 | `入学申请` → `咨询申请` |
+| `ctaTitle` (ko) | 동일 | `입학신청하기` → `상담 신청하기` |
+| `ctaTitle` (en) | 동일 | `Apply Now` → `Get Consultation` |
+| `applyBtn` (zh) | 하단 플로팅 버튼 | `入学申请` → `咨询申请` |
+| `applyBtn` (ko) | 동일 | `입학신청하기` → `상담 신청하기` |
+| `applyBtn` (en) | 동일 | `Apply Now` → `Get Consultation` |
+
+`applyTitle` (신청 화면 내부 제목)은 박스 밖 — 변경하지 않음.
+
+### 파일 변경
+- `js/i18n.js` — 6곳
+- `apk-build/www/js/i18n.js` — 6곳 (메인과 동일)
+- `sw.js` — `CACHE_NAME` v14 → v15 (i18n 캐시 무효화)

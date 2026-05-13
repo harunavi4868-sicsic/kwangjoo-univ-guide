@@ -400,40 +400,6 @@ function renderCost() {
       <div class="rmb-note">${disclaimerText}</div>
     </div>
 
-    <!-- Scholarship Table -->
-    <div class="section-block">
-      <div class="section-block-header">
-        <span class="icon">🎓</span>
-        <div class="title">${currentLang === 'zh' ? 'TOPIK奖学金 一览' : (currentLang === 'en' ? 'TOPIK Scholarship Table' : 'TOPIK 장학금 일람')}</div>
-      </div>
-      <div class="section-block-body" style="padding:0">
-        <div class="scholarship-table-wrap">
-          <table class="scholarship-table">
-            <thead>
-              <tr>
-                <th>TOPIK</th>
-                <th>${currentLang === 'zh' ? '减免' : (currentLang === 'en' ? 'Discount' : '감면율')}</th>
-                <th>${currentLang === 'zh' ? '实缴学费 (KRW)' : (currentLang === 'en' ? 'Actual Fee (KRW)' : '실납부금 (KRW)')}</th>
-                ${isForeign ? `<th>${foreignTotal ? foreignTotal.code : ''}</th>` : ''}
-              </tr>
-            </thead>
-            <tbody>
-              ${SCHOLARSHIPS.map(s => {
-                const foreignFee = convertFromManwon(s.tuition);
-                return `
-                <tr>
-                  <td>${currentLang === 'zh' ? s.levelZh : (currentLang === 'en' ? s.level.replace('없음','None').replace('급','') : s.level)}</td>
-                  <td>${s.discount === 0 ? '-' : `<span class="scholarship-pct">${s.discount}%</span>`}</td>
-                  <td>${s.discount === 100 ? '<span class="scholarship-free">FREE 🎉</span>' : `${s.tuition}만원/학기`}</td>
-                  ${isForeign ? `<td>${s.discount === 100 ? '<span class="scholarship-free">FREE</span>' : (foreignFee ? foreignFee.symbol + foreignFee.amount.toLocaleString() : '-')}</td>` : ''}
-                </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
     <!-- Compare Table -->
     <div class="section-block">
       <div class="section-block-header">

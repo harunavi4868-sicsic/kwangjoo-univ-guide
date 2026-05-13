@@ -605,8 +605,8 @@ function renderDept() {
             <div class="college-name"><span class="college-name-emoji">${c.emoji}</span> ${c.name}</div>
           </div>
           <div class="college-depts">
-            ${c.freshman.map(d => `<div class="college-dept-item">${d}</div>`).join('')}
-            ${c.transferOnly.map(d => `<div class="college-dept-item college-dept-transfer">${d} <span class="college-transfer-badge">${transferLabel}</span></div>`).join('')}
+            ${c.freshman.map(d => `<div class="college-dept-item" onclick="openDeptByName('${d.replace(/'/g, "\\'")}')">${d}<i class="fas fa-chevron-right college-dept-chev"></i></div>`).join('')}
+            ${c.transferOnly.map(d => `<div class="college-dept-item college-dept-transfer" onclick="openDeptByName('${d.replace(/'/g, "\\'")}')">${d} <span class="college-transfer-badge">${transferLabel}</span><i class="fas fa-chevron-right college-dept-chev"></i></div>`).join('')}
           </div>
         </div>
       `).join('')}
@@ -621,6 +621,24 @@ function switchDeptTab(tab) {
   });
   // Re-render tabs
   renderDept();
+}
+
+// 학과명으로 상세 페이지 열기 (DEPARTMENTS 매칭)
+function openDeptByName(name) {
+  const all = [...(DEPARTMENTS.bilingual || []), ...(DEPARTMENTS.korean || [])];
+  // 정확 매칭 우선, 없으면 부분 매칭
+  let found = all.find(d => d.name === name);
+  if (!found) {
+    // 일부 학과명이 살짝 다를 수 있어 부분 매칭 시도 ('학과', '부' 빼고)
+    const key = name.replace(/\s+/g, '').replace(/학과$|학부$|과$/, '');
+    found = all.find(d => d.name.replace(/\s+/g, '').includes(key));
+  }
+  if (found) {
+    openDeptDetail(found.id);
+  } else {
+    const zh = currentLang === 'zh', en = currentLang === 'en';
+    showToast(zh ? '该学科详情正在准备中' : (en ? 'Department details coming soon' : '학과 상세 정보 준비 중입니다'), 2500);
+  }
 }
 
 function renderDeptCards(depts) {

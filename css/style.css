@@ -2807,3 +2807,14 @@ textarea.form-control { min-height: 90px; resize: vertical; }
   padding: 2px 7px;
   border-radius: 5px;
 }
+/* ==================== 학과 항목 클릭 가능 (커서 + 화살표) ==================== */
+.college-dept-item { cursor: pointer; transition: background 0.15s; }
+.college-dept-item:active { background: #f9fafb; }
+.college-dept-item:hover { background: #f9fafb; }
+.college-dept-chev {
+  margin-left: auto;
+  color: var(--text-light);
+  font-size: 11px;
+}
+.college-dept-transfer .college-transfer-badge { margin-left: 0; margin-right: 8px; }
+.college-dept-transfer { padding-right: 18px; }

@@ -417,3 +417,105 @@ const JOB_POSTS = [
     link: 'https://jobpluscenter.gwangju.ac.kr/'
   },
 ];
+
+// ==================== 학과별 등록금 데이터 (2026 신입학 기준 / 1학기) ====================
+// tuition 단위: 만원 (3,173,000원 → 317.3만원)
+// null = 추후 확인 (학과 표시는 하되 계산 불가)
+const COLLEGES_TUITION = [
+  {
+    name: '보건복지대학',
+    departments: [
+      { name: '보건행정학과', tuition: 317.3 },
+      { name: '사회복지학부', tuition: 317.3 },
+      { name: '식품영양학과', tuition: 373.6 },
+      { name: '응급구조학과', tuition: 373.6 },
+      { name: '반려동물보건산업학과', tuition: 373.6 },
+      { name: '간호학과', tuition: null },
+      { name: '작업치료학과', tuition: null },
+      { name: '언어치료학과', tuition: null },
+    ]
+  },
+  {
+    name: '문화산업대학',
+    departments: [
+      { name: '스포츠과학부', tuition: 373.6 },
+      { name: '태권도학과', tuition: 373.6 },
+      { name: '시각영상디자인학과', tuition: 373.6 },
+      { name: '산업디자인학과', tuition: 373.6 },
+      { name: '인테리어디자인학과', tuition: 373.6 },
+      { name: '패션주얼리디자인학과', tuition: 373.6 },
+      { name: '뷰티미용학과', tuition: 373.6 },
+      { name: '사진영상미디어학과', tuition: 373.6 },
+      { name: '호텔조리제과제빵학과', tuition: 373.6 },
+      { name: '문예창작과', tuition: 317.3 },
+      { name: '항공서비스학과', tuition: 317.3 },
+      { name: '호텔관광경영학부', tuition: null },
+    ]
+  },
+  {
+    name: '인문사회과학대학',
+    departments: [
+      { name: '청소년상담·평생교육학과', tuition: 317.3 },
+      { name: '심리학과', tuition: 317.3 },
+      { name: '경찰행정학과', tuition: 317.3 },
+      { name: '소방행정학과', tuition: 317.3 },
+      { name: '문헌정보학과', tuition: 317.3 },
+      { name: '경영학과', tuition: 317.3 },
+      { name: '회계세무학과', tuition: 317.3 },
+      { name: '무역유통학과', tuition: 317.3 },
+      { name: '도시·부동산학과', tuition: 317.3 },
+      { name: '유아교육과', tuition: null },
+      { name: '아동학과', tuition: null },
+      { name: '한국어교육과', tuition: null },
+      { name: '사이버보안경찰학과', tuition: null },
+      { name: '국방학과', tuition: null },
+    ]
+  },
+  {
+    name: '공과대학',
+    departments: [
+      { name: '건축학과(5년제)', tuition: 373.6 },
+      { name: '건축공학과', tuition: 373.6 },
+      { name: '컴퓨터공학과', tuition: 373.6 },
+      { name: 'AI소프트웨어학과', tuition: 373.6 },
+      { name: '전기공학과', tuition: 373.6 },
+      { name: '토목공학과', tuition: 373.6 },
+      { name: '기계자동차공학과', tuition: 373.6 },
+    ]
+  },
+  {
+    name: 'AI인재대학',
+    departments: [
+      { name: '글로벌콘텐츠학부', tuition: 317.3 },
+      { name: '창의융합학부', tuition: null },
+      { name: '글로컬미래설계학부', tuition: null },
+      { name: '기초교양학부', tuition: null },
+    ]
+  },
+];
+
+// 석사 (등록금은 추후 별도 전달)
+const GRADUATE_COLLEGES = [
+  {
+    name: '일반대학원',
+    departments: [
+      '경영학과','물류유통공영학과','부동산금융학과','호텔외식조리학과','경찰학과',
+      '행정학과','유아교육학과','문헌정보학과','문예창작학과','컴퓨터공학과',
+      '전기전자공학과','정보통신공학과','토목공학과','건축공학과','디자인학과',
+      '사진학과','뷰티미용학과','식품영양학과','의상학과','도시재생·부동산학과',
+      '문화콘텐츠학과','미래융합기술공학과','호텔관광경영학과','회계세무학과','방재안전학과'
+    ].map(n => ({ name: n, tuition: null }))
+  },
+  {
+    name: '사회복지전문대학원',
+    departments: [{ name: '사회복지학과', tuition: null }]
+  },
+  {
+    name: '보건상담정책대학원',
+    departments: [
+      'AI-X융합학과','보건의료관리학과','임상상담심리학과','정책학과','평생교육학과',
+      '한국어교육과','간호학과','임상언어치료학과','작업치료학과','창업학과',
+      '아동학과','스포츠지도학과','청소년교육·상담학과'
+    ].map(n => ({ name: n, tuition: null }))
+  },
+];

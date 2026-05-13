@@ -4,7 +4,11 @@
 let screenHistory = [];
 let noticeIndex = 0;
 let noticeTimer = null;
-let calcSelectedTopik = 3; // default TOPIK 3급
+let calcSelectedTopik = 0; // 0=없음 / 1=1-2 / 2=3급 / 3=4 / 4=5 / 5=6
+let calcSelectedAdmType = '신입학'; // 신입학 / 편입학
+let calcSelectedDegree = '학사'; // 학사 / 석사
+let calcSelectedCollegeIdx = -1;
+let calcSelectedDeptIdx = -1;
 
 // ---------- Init ----------
 // 터치 디바이스 감지 → 가로 모드에서도 모바일 뷰 유지
@@ -270,14 +274,21 @@ function renderCost() {
   if (!body) return;
 
   const topikLabels = [t('topikNone'), t('topik12'), t('topik3'), t('topik4'), t('topik5'), t('topik6')];
-  const topikValues = [0, 0, 60, 100, 100, 100];
+  const topikValues = [0, 0, 40, 100, 100, 100];
 
   const selIdx = calcSelectedTopik;
   const discountPct = topikValues[selIdx];
-  const tuition = Math.round(TUITION_BASE * (1 - discountPct / 100));
-  const discountAmt = Math.round(TUITION_BASE * discountPct / 100);
+
+  // 선택된 학과의 등록금 (선택 안 했으면 TUITION_BASE 기본값)
+  const colleges = (calcSelectedDegree === '학사') ? COLLEGES_TUITION : GRADUATE_COLLEGES;
+  const selCollege = (calcSelectedCollegeIdx >= 0 && colleges[calcSelectedCollegeIdx]) ? colleges[calcSelectedCollegeIdx] : null;
+  const selDept = (selCollege && calcSelectedDeptIdx >= 0 && selCollege.departments[calcSelectedDeptIdx]) ? selCollege.departments[calcSelectedDeptIdx] : null;
+  const tuitionBase = (selDept && selDept.tuition != null) ? selDept.tuition : TUITION_BASE;
+
+  const tuition = Math.round(tuitionBase * (1 - discountPct / 100) * 10) / 10;
+  const discountAmt = Math.round(tuitionBase * discountPct / 100 * 10) / 10;
   const dormCost = Math.round(DORM_COST);
-  const total = tuition + dormCost;
+  const total = Math.round((tuition + dormCost) * 10) / 10;
 
   // 외화 계산
   const foreignTotal = convertFromManwon(total);
@@ -286,6 +297,7 @@ function renderCost() {
   const foreignBase = convertFromManwon(TUITION_BASE);
   const foreignDiscount = convertFromManwon(discountAmt);
   const isForeign = currentLang !== 'ko';
+  const en = currentLang === 'en';
 
   // 환율 정보 텍스트
   const rateInfo = isForeign && foreignTotal ? (() => {
@@ -360,25 +372,56 @@ function renderCost() {
     <!-- Calculator -->
     <div class="calc-card">
       <div class="calc-title"><i class="fas fa-calculator"></i> ${t('calcTitle')}</div>
-      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">${t('calcSelectLabel')}</div>
+
+      <!-- TOPIK -->
+      <div class="calc-sub-label">${t('calcSelectLabel')}</div>
       <div class="topik-selector">
         ${topikLabels.map((label, i) => `
           <button class="topik-btn ${i === calcSelectedTopik ? 'active' : ''}"
             onclick="selectTopik(${i})">${label}</button>
         `).join('')}
       </div>
+
+      <!-- 입학구분 -->
+      <div class="calc-sub-label">${currentLang === 'zh' ? '入学类型' : (currentLang === 'en' ? 'Admission Type' : '입학구분')}</div>
+      <div class="topik-selector">
+        <button class="topik-btn ${calcSelectedAdmType === '신입학' ? 'active' : ''}" onclick="selectAdmType('신입학')">${currentLang === 'zh' ? '新入学' : (currentLang === 'en' ? 'Freshman' : '신입학')}</button>
+        <button class="topik-btn ${calcSelectedAdmType === '편입학' ? 'active' : ''}" onclick="selectAdmType('편입학')">${currentLang === 'zh' ? '转学' : (currentLang === 'en' ? 'Transfer' : '편입학')}</button>
+      </div>
+
+      <!-- 학위과정 -->
+      <div class="calc-sub-label">${currentLang === 'zh' ? '学位课程' : (currentLang === 'en' ? 'Degree' : '학위과정')}</div>
+      <div class="topik-selector">
+        <button class="topik-btn ${calcSelectedDegree === '학사' ? 'active' : ''}" onclick="selectDegree('학사')">${currentLang === 'zh' ? '学士' : (currentLang === 'en' ? 'Bachelor' : '학사')}</button>
+        <button class="topik-btn ${calcSelectedDegree === '석사' ? 'active' : ''}" onclick="selectDegree('석사')">${currentLang === 'zh' ? '硕士' : (currentLang === 'en' ? 'Master' : '석사')}</button>
+      </div>
+
+      <!-- 지원대학 -->
+      <div class="calc-sub-label">${currentLang === 'zh' ? '申请大学' : (currentLang === 'en' ? 'College' : '지원대학')}</div>
+      <select class="calc-select" id="calc-college" onchange="selectCalcCollege(this.value)">
+        <option value="-1">${currentLang === 'zh' ? '请先选择大学' : (en ? 'Select college first' : '먼저 대학을 선택하세요')}</option>
+        ${colleges.map((c, i) => `<option value="${i}" ${i === calcSelectedCollegeIdx ? 'selected' : ''}>${c.name}</option>`).join('')}
+      </select>
+
+      <!-- 지원학과 -->
+      <div class="calc-sub-label">${currentLang === 'zh' ? '申请学科' : (currentLang === 'en' ? 'Department' : '지원학과')}</div>
+      <select class="calc-select" id="calc-dept" onchange="selectCalcDept(this.value)" ${!selCollege ? 'disabled' : ''}>
+        <option value="-1">${currentLang === 'zh' ? '请选择学科' : (en ? 'Select department' : '학과를 선택하세요')}</option>
+        ${selCollege ? selCollege.departments.map((d, i) => `<option value="${i}" ${i === calcSelectedDeptIdx ? 'selected' : ''}>${d.name}${d.tuition == null ? ' (추후 확인)' : ''}</option>`).join('') : ''}
+      </select>
+
       <div class="calc-result">
         <div class="calc-result-row">
           <span class="label">${t('tuitionLabel')}</span>
-          <span class="value">${TUITION_BASE.toLocaleString()}만원 KRW${isForeign ? '<br>' + fv(TUITION_BASE) : ''}</span>
+          <span class="value">${selDept && selDept.tuition == null ? (currentLang === 'zh' ? '待确认' : (en ? 'TBD' : '추후 확인')) : tuitionBase.toLocaleString() + '만원 KRW'}${isForeign && (!selDept || selDept.tuition != null) ? '<br>' + fv(tuitionBase) : ''}</span>
         </div>
         <div class="calc-result-row">
           <span class="label">${t('discountLabel')}</span>
-          <span class="value" style="color:var(--danger)">-${discountPct}% (${discountAmt}만원 ${currentLang === 'zh' ? '减免' : (currentLang === 'en' ? 'off' : '감면')})${isForeign && discountAmt > 0 ? '<br>' + fv(discountAmt) : ''}</span>
+          <span class="value" style="color:var(--danger)">-${discountPct}% (${discountAmt}만원 ${currentLang === 'zh' ? '减免' : (en ? 'off' : '감면')})${isForeign && discountAmt > 0 ? '<br>' + fv(discountAmt) : ''}</span>
         </div>
         <hr class="calc-result-divider">
         <div class="calc-result-row">
-          <span class="label">${currentLang === 'zh' ? '实缴学费' : (currentLang === 'en' ? 'Net tuition' : '실납 등록금')}</span>
+          <span class="label">${currentLang === 'zh' ? '实缴学费' : (en ? 'Net tuition' : '실납 등록금')}</span>
           <span class="value">${tuition.toLocaleString()}만원 KRW${isForeign ? '<br>' + fv(tuition) : ''}</span>
         </div>
         <div class="calc-result-row">
@@ -439,6 +482,26 @@ function renderCost() {
 
 function selectTopik(idx) {
   calcSelectedTopik = idx;
+  renderCost();
+}
+function selectAdmType(v) {
+  calcSelectedAdmType = v;
+  renderCost();
+}
+function selectDegree(v) {
+  calcSelectedDegree = v;
+  // 학위과정 바뀌면 대학/학과 초기화
+  calcSelectedCollegeIdx = -1;
+  calcSelectedDeptIdx = -1;
+  renderCost();
+}
+function selectCalcCollege(v) {
+  calcSelectedCollegeIdx = parseInt(v);
+  calcSelectedDeptIdx = -1;
+  renderCost();
+}
+function selectCalcDept(v) {
+  calcSelectedDeptIdx = parseInt(v);
   renderCost();
 }
 

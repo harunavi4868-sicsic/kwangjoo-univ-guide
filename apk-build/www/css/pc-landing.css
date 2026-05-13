@@ -36,8 +36,8 @@ body.force-mobile #app-wrapper { display: flex !important; }
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: linear-gradient(135deg, #14668A 0%, #5DC0E8 50%, #1F80A7 100%);
-  box-shadow: 0 2px 20px rgba(93,192,232,0.3);
+  background: linear-gradient(135deg, #1F5538 0%, #2E7D4F 50%, #246337 100%);
+  box-shadow: 0 2px 20px rgba(46,125,79,0.3);
 }
 .pc-header-inner {
   max-width: 1200px;
@@ -91,7 +91,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
 }
 .pc-lang .lang-btn.active {
   background: #FFD700 !important;
-  color: #9FDFF5 !important;
+  color: #5BBD72 !important;
 }
 
 /* ==================== PC Hero ==================== */
@@ -103,7 +103,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
 .pc-hero-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, #0A4D6B 0%, #1F80A7 25%, #7AD0F0 50%, #5DC0E8 75%, #14668A 100%);
+  background: linear-gradient(160deg, #1A4A30 0%, #246337 25%, #3F9F66 50%, #2E7D4F 75%, #1F5538 100%);
 }
 .pc-hero-bg::before {
   content: '';
@@ -199,7 +199,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
   gap: 12px;
   padding: 16px 36px;
   background: linear-gradient(135deg, #FFD700, #FFA500);
-  color: #9FDFF5;
+  color: #5BBD72;
   font-size: 18px;
   font-weight: 800;
   border: none;
@@ -259,7 +259,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
 }
 .pc-notice-badge {
   background: linear-gradient(135deg, #FFD700, #FFA500);
-  color: #9FDFF5;
+  color: #5BBD72;
   font-size: 12px;
   font-weight: 700;
   padding: 4px 14px;
@@ -286,7 +286,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
 .pc-section-title {
   font-size: 28px;
   font-weight: 800;
-  color: #9FDFF5;
+  color: #5BBD72;
   text-align: center;
   margin-bottom: 40px;
   position: relative;
@@ -444,7 +444,7 @@ body.force-mobile #app-wrapper { display: flex !important; }
   z-index: 10;
 }
 .mobile-overlay-close:hover {
-  background: #9FDFF5;
+  background: #5BBD72;
   color: white;
   transform: scale(1.1);
 }

@@ -3,9 +3,9 @@
    ===================================================== */
 
 :root {
-  --primary: #5DC0E8;
-  --primary-dark: #14668A;
-  --primary-light: #9FDFF5;
+  --primary: #2E7D4F;
+  --primary-dark: #1F5538;
+  --primary-light: #5BBD72;
   --gold: #FFD700;
   --gold-dark: #FFA500;
   --bg: #f5f6fa;
@@ -41,7 +41,7 @@ img { max-width: 100%; }
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse at top, rgba(93,192,232,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at top, rgba(46,125,79,0.15) 0%, transparent 60%),
     radial-gradient(ellipse at bottom, rgba(255,215,0,0.08) 0%, transparent 60%),
     linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
   display: flex;
@@ -71,7 +71,7 @@ img { max-width: 100%; }
   font-size: 28px;
   border-radius: 20px;
   margin-bottom: 16px;
-  box-shadow: 0 12px 30px rgba(93,192,232,0.35), 0 0 0 2px rgba(255,215,0,0.3) inset;
+  box-shadow: 0 12px 30px rgba(46,125,79,0.35), 0 0 0 2px rgba(255,215,0,0.3) inset;
 }
 .logo-badge.sm { width: 44px; height: 44px; font-size: 16px; border-radius: 12px; margin: 0; }
 .login-logo h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; color: var(--text); }
@@ -91,7 +91,7 @@ img { max-width: 100%; }
   outline: none;
   border-color: var(--primary);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(93,192,232,0.08);
+  box-shadow: 0 0 0 3px rgba(46,125,79,0.08);
 }
 .form-field textarea { resize: vertical; min-height: 100px; font-family: inherit; }
 .login-error {
@@ -139,7 +139,7 @@ img { max-width: 100%; }
 .nav-item.active {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(93,192,232,0.4);
+  box-shadow: 0 8px 20px rgba(46,125,79,0.4);
 }
 .nav-item.active::before {
   content: "";
@@ -222,8 +222,8 @@ img { max-width: 100%; }
   transition: var(--transition);
   white-space: nowrap;
 }
-.btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 16px rgba(93,192,232,0.3); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(93,192,232,0.4); }
+.btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 6px 16px rgba(46,125,79,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(46,125,79,0.4); }
 .btn-primary:active { transform: scale(0.97); }
 .btn-secondary { background: #fff; color: var(--text); border: 2px solid var(--border); }
 .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
@@ -267,7 +267,7 @@ img { max-width: 100%; }
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: rgba(93,192,232,0.08);
+  background: rgba(46,125,79,0.08);
   color: var(--primary);
   display: flex;
   align-items: center;

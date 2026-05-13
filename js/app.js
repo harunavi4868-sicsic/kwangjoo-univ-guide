@@ -1424,12 +1424,45 @@ async function submitConsult() {
   }
 }
 
-// 위챗 딥링크 (위챗 ID 받으면 그 시점에 정확한 ID로 갱신)
-function openWeChatChat() {
+// 위챗 친구추가 — ID 클립보드 복사 + 위챗 앱 호출
+// (위챗 정책상 개인 ID로 대화창 직접 진입 불가 → 친구추가 흐름으로 안내)
+const WECHAT_ID = 'ly-3259';
+async function openWeChatChat() {
   const zh = currentLang === 'zh', en = currentLang === 'en';
-  const wxId = 'GwangjuU_consultant'; // TODO: 실제 위챗 ID로 교체
-  showToast(zh ? `请打开微信搜索: ${wxId}` : (en ? `Open WeChat and search: ${wxId}` : `위챗을 열어 ${wxId} 검색해주세요`), 5000);
-  setTimeout(() => { try { window.location.href = 'weixin://'; } catch(e) {} }, 600);
+
+  // 1) 클립보드 복사
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(WECHAT_ID);
+      copied = true;
+    } else {
+      // fallback: 임시 textarea + execCommand
+      const ta = document.createElement('textarea');
+      ta.value = WECHAT_ID;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      copied = true;
+    }
+  } catch (e) {
+    console.warn('clipboard fail', e);
+  }
+
+  // 2) 안내 토스트
+  const msg = copied
+    ? (zh ? `已复制微信ID: ${WECHAT_ID}\n请打开微信 → 添加朋友 → 微信号搜索 → 粘贴`
+       : (en ? `WeChat ID copied: ${WECHAT_ID}\nOpen WeChat → Add Friends → Search by ID → Paste`
+       : `위챗 ID 복사됨: ${WECHAT_ID}\n위챗 열기 → 친구추가 → 위챗ID 검색 → 붙여넣기`))
+    : (zh ? `请添加微信ID: ${WECHAT_ID}` : (en ? `Add WeChat: ${WECHAT_ID}` : `위챗 ID: ${WECHAT_ID} 추가해주세요`));
+  showToast(msg, 6000);
+
+  // 3) 위챗 앱 호출 (모바일 환경에서만 효과 있음)
+  setTimeout(() => {
+    try { window.location.href = 'weixin://'; } catch (e) {}
+  }, 800);
 }
 
 // 완료화면에서 홈으로 — 신청 상태 초기화

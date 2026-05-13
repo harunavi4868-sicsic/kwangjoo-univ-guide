@@ -1424,20 +1424,78 @@ async function submitConsult() {
   }
 }
 
-// 위챗 친구추가 — ID 클립보드 복사 + 위챗 앱 호출
-// (위챗 정책상 개인 ID로 대화창 직접 진입 불가 → 친구추가 흐름으로 안내)
+// 위챗 친구추가 모달 — QR + ID + 위챗 앱 호출
+// (위챗 정책상 개인 ID로 대화창 직접 진입 불가 → QR 스캔 또는 친구추가 흐름)
 const WECHAT_ID = 'ly-3259';
-async function openWeChatChat() {
+
+function openWeChatChat() {
   const zh = currentLang === 'zh', en = currentLang === 'en';
 
-  // 1) 클립보드 복사
-  let copied = false;
+  // 기존 모달 있으면 제거
+  const existing = document.getElementById('wechat-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'wechat-modal';
+  modal.className = 'wechat-modal-overlay';
+  modal.innerHTML = `
+    <div class="wechat-modal-card">
+      <button class="wechat-modal-close" onclick="closeWeChatModal()">×</button>
+      <div class="wechat-modal-title">${zh ? '微信咨询' : (en ? 'WeChat Consultation' : '위챗 상담 연결')}</div>
+      <div class="wechat-modal-sub">${zh ? '使用微信扫一扫 或 添加好友' : (en ? 'Scan with WeChat or Add Friend' : '위챗 스캔 또는 친구추가')}</div>
+
+      <div class="wechat-modal-qr-wrap">
+        <div id="wechat-qr-box"></div>
+        <div class="wechat-modal-id">
+          <span class="wechat-modal-id-label">ID</span>
+          <span class="wechat-modal-id-val">${WECHAT_ID}</span>
+          <button class="wechat-modal-copy" onclick="copyWeChatId(this)">${zh ? '复制' : (en ? 'Copy' : '복사')}</button>
+        </div>
+      </div>
+
+      <ol class="wechat-modal-steps">
+        <li>${zh ? '点击下方 "打开微信"' : (en ? 'Tap "Open WeChat" below' : '"위챗 열기" 버튼 탭')}</li>
+        <li>${zh ? '微信 → 添加朋友 → 输入微信号' : (en ? 'WeChat → Add Friends → Enter WeChat ID' : '위챗 → 친구추가 → 위챗ID 검색')}</li>
+        <li>${zh ? `粘贴 ${WECHAT_ID} → 添加` : (en ? `Paste ${WECHAT_ID} → Add` : `${WECHAT_ID} 붙여넣기 → 추가`)}</li>
+      </ol>
+
+      <button class="wechat-modal-open" onclick="launchWeChatApp()">
+        <i class="fab fa-weixin"></i> ${zh ? '打开微信' : (en ? 'Open WeChat' : '위챗 열기')}
+      </button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  // QR 생성
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(document.getElementById('wechat-qr-box'), {
+      text: WECHAT_ID,
+      width: 140, height: 140,
+      colorDark: '#1F5538',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } else {
+    document.getElementById('wechat-qr-box').innerHTML = '<div class="wechat-qr-fallback">QR</div>';
+  }
+
+  // 배경 클릭 시 닫기
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeWeChatModal();
+  });
+}
+
+function closeWeChatModal() {
+  const m = document.getElementById('wechat-modal');
+  if (m) m.remove();
+}
+
+async function copyWeChatId(btn) {
+  const zh = currentLang === 'zh', en = currentLang === 'en';
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(WECHAT_ID);
-      copied = true;
     } else {
-      // fallback: 임시 textarea + execCommand
       const ta = document.createElement('textarea');
       ta.value = WECHAT_ID;
       ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -1445,24 +1503,24 @@ async function openWeChatChat() {
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      copied = true;
     }
+    btn.textContent = zh ? '✓ 已复制' : (en ? '✓ Copied' : '✓ 복사됨');
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = zh ? '复制' : (en ? 'Copy' : '복사');
+      btn.classList.remove('copied');
+    }, 2000);
   } catch (e) {
-    console.warn('clipboard fail', e);
+    console.warn('copy fail', e);
   }
+}
 
-  // 2) 안내 토스트
-  const msg = copied
-    ? (zh ? `已复制微信ID: ${WECHAT_ID}\n请打开微信 → 添加朋友 → 微信号搜索 → 粘贴`
-       : (en ? `WeChat ID copied: ${WECHAT_ID}\nOpen WeChat → Add Friends → Search by ID → Paste`
-       : `위챗 ID 복사됨: ${WECHAT_ID}\n위챗 열기 → 친구추가 → 위챗ID 검색 → 붙여넣기`))
-    : (zh ? `请添加微信ID: ${WECHAT_ID}` : (en ? `Add WeChat: ${WECHAT_ID}` : `위챗 ID: ${WECHAT_ID} 추가해주세요`));
-  showToast(msg, 6000);
-
-  // 3) 위챗 앱 호출 (모바일 환경에서만 효과 있음)
-  setTimeout(() => {
-    try { window.location.href = 'weixin://'; } catch (e) {}
-  }, 800);
+function launchWeChatApp() {
+  // 클립보드 복사도 함께 (사용자 편의)
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(WECHAT_ID).catch(() => {});
+  }
+  try { window.location.href = 'weixin://'; } catch (e) {}
 }
 
 // 완료화면에서 홈으로 — 신청 상태 초기화

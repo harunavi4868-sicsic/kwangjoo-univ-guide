@@ -630,3 +630,70 @@ function getTuitionColleges(admType, degree, track) {
   });
   return Object.entries(colleges).map(([name, departments]) => ({ name, departments }));
 }
+// ==================== 광주대 학과 정보 (입학처 크롤링 2026-05-13) ====================
+// 39개 학과 — 홈페이지 URL + YouTube 영상 (있는 학과만)
+const DEPT_INFO = [
+  // 보건복지대학
+  { name: '보건행정학과', college: '보건복지대학', homepageUrl: 'https://medic.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=GJPvdL5Nt0Y'] },
+  { name: '사회복지학부', college: '보건복지대학', homepageUrl: 'https://welfare.gwangju.ac.kr/', videos: [] },
+  { name: '식품영양학과', college: '보건복지대학', homepageUrl: 'https://fn.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=byz7jhTsEVc','https://www.youtube.com/watch?v=g3OCx03S3mY'] },
+  { name: '반려동물보건산업학과', college: '보건복지대학', homepageUrl: 'https://pethealth-industry.gwangju.ac.kr/', videos: [] },
+  { name: '언어치료학과', college: '보건복지대학', homepageUrl: 'http://slp.gwangju.ac.kr/', videos: [] },
+  { name: '응급구조학과', college: '보건복지대학', homepageUrl: 'https://emt.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=3xyVN2oMKx4'] },
+  // 문화산업대학
+  { name: '스포츠과학부', college: '문화산업대학', homepageUrl: 'https://sport.gwangju.ac.kr/', videos: [] },
+  { name: '태권도학과', college: '문화산업대학', homepageUrl: 'https://gutkd.gwangju.ac.kr/', videos: [] },
+  { name: '시각영상디자인학과', college: '문화산업대학', homepageUrl: 'http://vd.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=l7u6C0ZDl9I'] },
+  { name: '산업디자인학과', college: '문화산업대학', homepageUrl: 'http://gdi.gwangju.ac.kr/', videos: [] },
+  { name: '인테리어디자인학과', college: '문화산업대학', homepageUrl: 'http://gid.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=Zn6-p0yjPag'] },
+  { name: '패션주얼리디자인학과', college: '문화산업대학', homepageUrl: 'https://fjd.gwangju.ac.kr/', videos: [] },
+  { name: '뷰티미용학과', college: '문화산업대학', homepageUrl: 'http://beauty.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=xKNYrgRraFM','https://www.youtube.com/watch?v=WadbQLGn9c8'] },
+  { name: '사진영상미디어학과', college: '문화산업대학', homepageUrl: 'http://www.gjuphoto.com/', videos: [] },
+  { name: '문예창작과', college: '문화산업대학', homepageUrl: 'https://muncre.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=ofZANmlIIno'] },
+  { name: '항공서비스학과', college: '문화산업대학', homepageUrl: 'https://airline.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=s7GqRBObUR0'] },
+  { name: '호텔조리제과제빵학과', college: '문화산업대학', homepageUrl: 'https://jori.gwangju.ac.kr/', videos: [] },
+  { name: '호텔관광경영학부', college: '문화산업대학', homepageUrl: 'https://htltour.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=M4x4WqxZBVs'] },
+  { name: '사진영상학과', college: '문화산업대학', homepageUrl: 'http://www.gjuphoto.com/', videos: [] },
+  // 인문사회과학대학
+  { name: '청소년상담·평생교육학과', college: '인문사회과학대학', homepageUrl: 'https://ycle.gwangju.ac.kr/', videos: [] },
+  { name: '심리학과', college: '인문사회과학대학', homepageUrl: 'https://psy.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=4M0rTmMJB2U'] },
+  { name: '경찰행정학과', college: '인문사회과학대학', homepageUrl: 'https://police.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=b3tWnkUSpNo','https://www.youtube.com/watch?v=o3nVE245G3Q'] },
+  { name: '소방행정학과', college: '인문사회과학대학', homepageUrl: 'https://fire.gwangju.ac.kr/', videos: [] },
+  { name: '문헌정보학과', college: '인문사회과학대학', homepageUrl: 'https://dlis.gwangju.ac.kr/', videos: [] },
+  { name: '경영학과', college: '인문사회과학대학', homepageUrl: 'http://biz.gwangju.ac.kr/', videos: [] },
+  { name: '회계세무학과', college: '인문사회과학대학', homepageUrl: 'https://at.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=y2upI0xUe3c'] },
+  { name: '무역유통학과', college: '인문사회과학대학', homepageUrl: 'https://ebiz.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=WiZQ_kI1g7w'] },
+  { name: '도시·부동산학과', college: '인문사회과학대학', homepageUrl: 'https://re.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=qH2PxqJ3weA'] },
+  { name: '사이버보안경찰학과', college: '인문사회과학대학', homepageUrl: 'https://cyfo.gwangju.ac.kr/', videos: [] },
+  // 공과대학
+  { name: '건축학과 (5년제)', college: '공과대학', homepageUrl: 'https://arc.gwangju.ac.kr/', videos: [] },
+  { name: '건축공학과', college: '공과대학', homepageUrl: 'https://archieng.gwangju.ac.kr/', videos: [] },
+  { name: '컴퓨터공학과', college: '공과대학', homepageUrl: 'http://cse.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=5SV5Vw384y8'] },
+  { name: 'AI소프트웨어학과', college: '공과대학', homepageUrl: 'https://ai.gwangju.ac.kr/', videos: [] },
+  { name: '전기공학과', college: '공과대학', homepageUrl: 'https://elec.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=szyDN6HiUvw'] },
+  { name: '토목공학과', college: '공과대학', homepageUrl: 'https://civil.gwangju.ac.kr/', videos: [] },
+  { name: '기계자동차공학과', college: '공과대학', homepageUrl: 'https://mechmotive.gwangju.ac.kr/', videos: ['https://www.youtube.com/watch?v=TlvrOABYxXk'] },
+  // AI앙트십대학
+  { name: '글로벌콘텐츠학부', college: 'AI앙트십대학', homepageUrl: 'https://gcc.gwangju.ac.kr/', videos: [] },
+  { name: '창의융합학부', college: 'AI앙트십대학', homepageUrl: 'https://convergence.gwangju.ac.kr/', videos: [] },
+  { name: '글로컬미래설계학부', college: 'AI앙트십대학', homepageUrl: 'https://gjfd.gwangju.ac.kr/', videos: [] },
+  { name: '기초교양학부', college: 'AI앙트십대학', homepageUrl: 'https://bla.gwangju.ac.kr/', videos: [] },
+];
+
+// 단과대학 통합 홍보영상 — 학과별 영상 없을 때 fallback
+const COLLEGE_VIDEOS = {
+  '보건복지대학':    'https://www.youtube.com/watch?v=xWCan8FXcFo',
+  '문화산업대학':    'https://www.youtube.com/watch?v=chviTvHvrr4',
+  '인문사회과학대학': 'https://www.youtube.com/watch?v=4BMhvdQwbKI',
+  '공과대학':       'https://www.youtube.com/watch?v=lumhatX1vkU',
+  'AI앙트십대학':    'https://www.youtube.com/watch?v=Wm1z11E_V3Y',
+};
+
+// 단과대학 이모지
+const COLLEGE_EMOJI = {
+  '보건복지대학': '🏥',
+  '문화산업대학': '🎨',
+  '인문사회과학대학': '📚',
+  '공과대학': '⚙️',
+  'AI앙트십대학': '🚀',
+};

@@ -623,22 +623,47 @@ function switchDeptTab(tab) {
   renderDept();
 }
 
-// 학과명으로 상세 페이지 열기 (DEPARTMENTS 매칭)
+// 학과명으로 상세 페이지 열기 (DEPT_INFO 우선, DEPARTMENTS 보강)
 function openDeptByName(name) {
+  // 1) DEPT_INFO 매칭 (광주대 입학처 크롤링 데이터 — 39개 학과 전부)
+  const info = (typeof DEPT_INFO !== 'undefined') ? DEPT_INFO.find(d => d.name === name) : null;
+  // 2) DEPARTMENTS에서 더 상세한 정보(desc/badges/features) 보강
   const all = [...(DEPARTMENTS.bilingual || []), ...(DEPARTMENTS.korean || [])];
-  // 정확 매칭 우선, 없으면 부분 매칭
-  let found = all.find(d => d.name === name);
-  if (!found) {
-    // 일부 학과명이 살짝 다를 수 있어 부분 매칭 시도 ('학과', '부' 빼고)
+  let dpt = all.find(d => d.name === name);
+  if (!dpt) {
     const key = name.replace(/\s+/g, '').replace(/학과$|학부$|과$/, '');
-    found = all.find(d => d.name.replace(/\s+/g, '').includes(key));
+    dpt = all.find(d => d.name.replace(/\s+/g, '').includes(key));
   }
-  if (found) {
-    openDeptDetail(found.id);
+
+  // 합성 dept 객체
+  let dept;
+  if (info) {
+    // DEPT_INFO 베이스 → DEPARTMENTS 매칭 있으면 desc/icon/badges/features 보강
+    const videos = info.videos.map((url, i) => ({ url, title: `${name} ${i + 1}` }));
+    // 영상 없으면 단과대 통합 영상 fallback
+    if (videos.length === 0 && COLLEGE_VIDEOS[info.college]) {
+      videos.push({ url: COLLEGE_VIDEOS[info.college], title: `${info.college} 홍보영상` });
+    }
+    dept = {
+      id: 'info-' + name,
+      icon: (dpt && dpt.icon) || COLLEGE_EMOJI[info.college] || '🎓',
+      name,
+      nameZh: (dpt && dpt.nameZh) || name,
+      desc: (dpt && dpt.desc) || `${info.college} · 광주대학교`,
+      descZh: (dpt && dpt.descZh) || `${info.college} · 光州大学`,
+      badges: (dpt && dpt.badges) || [info.college],
+      videos,
+      features: (dpt && dpt.features) || [],
+      homepageUrl: info.homepageUrl,
+    };
+  } else if (dpt) {
+    dept = dpt;
   } else {
     const zh = currentLang === 'zh', en = currentLang === 'en';
     showToast(zh ? '该学科详情正在准备中' : (en ? 'Department details coming soon' : '학과 상세 정보 준비 중입니다'), 2500);
+    return;
   }
+  openDeptDetail(dept);
 }
 
 function renderDeptCards(depts) {
@@ -663,10 +688,20 @@ function getYouTubeId(url) {
   return m ? m[1] : null;
 }
 
-function openDeptDetail(deptId) {
-  let dept = DEPARTMENTS.bilingual.find(d => d.id === deptId) ||
-             DEPARTMENTS.korean.find(d => d.id === deptId);
+function openDeptDetail(deptOrId) {
+  // 문자열(id) → 기존 DEPARTMENTS 검색 / 객체 → 그대로 사용
+  let dept;
+  if (typeof deptOrId === 'string') {
+    dept = DEPARTMENTS.bilingual.find(d => d.id === deptOrId) ||
+           DEPARTMENTS.korean.find(d => d.id === deptOrId);
+  } else {
+    dept = deptOrId;
+  }
   if (!dept) return;
+  // 누락 필드 fallback
+  dept.badges = dept.badges || [];
+  dept.features = dept.features || [];
+  dept.videos = dept.videos || [];
 
   document.getElementById('dept-detail-title').textContent = currentLang === 'zh' ? dept.nameZh : dept.name;
 
@@ -735,7 +770,8 @@ function openDeptDetail(deptId) {
       </div>
     </div>
 
-    <!-- Features -->
+    <!-- Features (배열 있을 때만) -->
+    ${dept.features.length > 0 ? `
     <div class="section-block">
       <div class="section-block-header">
         <span class="icon">📋</span>
@@ -750,6 +786,7 @@ function openDeptDetail(deptId) {
         `).join('')}
       </div>
     </div>
+    ` : ''}
 
     <!-- Homepage Link -->
     ${dept.homepageUrl ? `

@@ -1272,11 +1272,27 @@ function renderConsult() {
         <button class="consult-submit" id="ct-submit" disabled onclick="submitConsult()">${zh ? '提交申请' : (en ? 'Submit' : '제출하기')}</button>
       </div>
 
-      <div class="consult-pane" id="consult-pane-done" style="display:none;">
-        <div class="consult-done-icon">✓</div>
-        <h3 class="consult-done-title">${zh ? '申请已提交！' : (en ? 'Request Submitted!' : '신청이 완료되었습니다!')}</h3>
-        <p class="consult-done-sub">${zh ? '24小时内将与您联系' : (en ? 'We will contact you within 24 hours' : '24시간 내 연락드리겠습니다')}</p>
-        <button class="consult-back-btn" onclick="goBack()">${zh ? '返回首页' : (en ? 'Back to Home' : '홈으로 돌아가기')}</button>
+      <div class="consult-pane consult-done-v2" id="consult-pane-done" style="display:none;">
+        <div class="cdone-hero">
+          <div class="cdone-check"><i class="fas fa-check"></i></div>
+          <div class="cdone-title">${zh ? '申请已完成！' : (en ? 'Request Submitted!' : '신청이 완료됐어요!')}</div>
+          <div class="cdone-sub" id="cdone-channel-msg">${zh ? '我们将通过微信在24小时内联系您' : (en ? 'We will contact you via WeChat within 24 hours' : '담당자가 위챗으로 24시간 내 연락드려요')}</div>
+        </div>
+
+        <div class="cdone-card">
+          <div class="cdone-card-label">${zh ? '关注课程' : (en ? 'Track' : '관심 과정')}</div>
+          <div class="cdone-card-value" id="cdone-track">${zh ? '学位课程' : (en ? 'Degree Program' : '학위과정')}</div>
+        </div>
+        <div class="cdone-card">
+          <div class="cdone-card-label">${zh ? '预期奖学金' : (en ? 'Expected Scholarship' : '장학금 예상')}</div>
+          <div class="cdone-card-value" id="cdone-schol">${zh ? '咨询后确认' : (en ? 'TBD after consultation' : '상담 후 확인')}</div>
+        </div>
+
+        <button class="cdone-btn-line" onclick="consultBackHome()">${zh ? '继续浏览APP' : (en ? 'Continue Browsing' : '앱 계속 보기')}</button>
+        <button class="cdone-btn-wechat" onclick="openWeChatChat()">
+          <i class="fab fa-weixin"></i> ${zh ? '微信咨询' : (en ? 'WeChat Consult' : '위챗 상담 바로하기')}
+        </button>
+        <div class="cdone-hint">${zh ? '点击按钮将打开微信APP<br>오이자 광州大留学中心' : (en ? 'Tap to open WeChat<br>Osori Gwangju Study Center' : '버튼 클릭 시 위챗 앱이 열려요<br>오이자 광주대 유학센터')}</div>
       </div>
     </div>
   `;
@@ -1370,6 +1386,29 @@ async function submitConsult() {
       localStorage.setItem('gju_consults', JSON.stringify(saved));
     }
     window._consultSubmitted = true;
+
+    // 완료 화면 데이터 채우기
+    const trackLabel = s.track === '학위과정'
+      ? (zh ? '学位课程' : (en ? 'Degree Program' : '학위과정'))
+      : (zh ? '语言研修' : (en ? 'Language Program' : '어학연수'));
+    const topikLabel = {
+      0: zh ? '咨询后确认' : (en ? 'TBD after consultation' : '상담 후 확인'),
+      2: zh ? '一般 (无奖学金)' : (en ? 'General (no scholarship)' : '일반 (장학금 없음)'),
+      3: zh ? 'TOPIK 3级 → 学费 40% 减免' : (en ? 'TOPIK L3 → 40% tuition discount' : 'TOPIK 3급 → 학비 40% 감면'),
+      6: zh ? 'TOPIK 4-6级 → 学费 100% 全免' : (en ? 'TOPIK L4-6 → 100% FREE tuition' : 'TOPIK 4-6급 → 학비 100% 전액')
+    }[s.topik] || (zh ? '咨询后确认' : (en ? 'TBD after consultation' : '상담 후 확인'));
+    const channelMsg = {
+      WeChat: zh ? '我们将通过微信在24小时内联系您' : (en ? 'We will contact you via WeChat within 24 hours' : '담당자가 위챗으로 24시간 내 연락드려요'),
+      Phone: zh ? '我们将通过电话在24小时内联系您' : (en ? 'We will contact you by phone within 24 hours' : '담당자가 전화로 24시간 내 연락드려요'),
+      Telegram: zh ? '我们将通过Telegram在24小时内联系您' : (en ? 'We will contact you via Telegram within 24 hours' : '담당자가 텔레그램으로 24시간 내 연락드려요')
+    }[s.contactType] || '';
+    const trackEl = document.getElementById('cdone-track');
+    const scholEl = document.getElementById('cdone-schol');
+    const chMsgEl = document.getElementById('cdone-channel-msg');
+    if (trackEl) trackEl.textContent = trackLabel;
+    if (scholEl) scholEl.textContent = topikLabel;
+    if (chMsgEl) chMsgEl.textContent = channelMsg;
+
     document.querySelectorAll('.consult-tab').forEach(t => t.classList.remove('active'));
     const doneTab = document.querySelector('.consult-tab[data-pane="done"]');
     if (doneTab) doneTab.classList.add('active');
@@ -1383,6 +1422,26 @@ async function submitConsult() {
     btn.textContent = origText;
     showToast(zh ? '提交失败，请重试。' : (en ? 'Submission failed.' : '제출 실패. 다시 시도해주세요.'));
   }
+}
+
+// 위챗 딥링크 (위챗 ID 받으면 그 시점에 정확한 ID로 갱신)
+function openWeChatChat() {
+  const zh = currentLang === 'zh', en = currentLang === 'en';
+  const wxId = 'GwangjuU_consultant'; // TODO: 실제 위챗 ID로 교체
+  showToast(zh ? `请打开微信搜索: ${wxId}` : (en ? `Open WeChat and search: ${wxId}` : `위챗을 열어 ${wxId} 검색해주세요`), 5000);
+  setTimeout(() => { try { window.location.href = 'weixin://'; } catch(e) {} }, 600);
+}
+
+// 완료화면에서 홈으로 — 신청 상태 초기화
+function consultBackHome() {
+  window._consultSubmitted = false;
+  // 라우팅 히스토리 클리어 후 홈으로
+  screenHistory = [];
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const home = document.getElementById('screen-home');
+  if (home) { home.classList.add('active'); home.style.display = 'flex'; }
+  const apply = document.getElementById('screen-apply');
+  if (apply) apply.style.display = 'none';
 }
 
 // ==================== [DEPRECATED] 기존 입학신청 wizard (사용 안 됨) ====================

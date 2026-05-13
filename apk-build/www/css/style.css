@@ -2075,3 +2075,81 @@ textarea.form-control { min-height: 90px; resize: vertical; }
   cursor: pointer;
 }
 .consult-back-btn:hover { background: var(--primary); color: #fff; }
+/* ==================== Consult Done v2 (완료 화면 — 새 디자인) ==================== */
+.consult-done-v2 { padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+
+.cdone-hero {
+  background: linear-gradient(135deg, #1F5538 0%, #2E7D4F 50%, #246337 100%);
+  border-radius: 16px;
+  padding: 36px 20px 28px;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 20px rgba(46,125,79,0.25);
+}
+.cdone-check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+.cdone-title { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.cdone-sub { font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+
+.cdone-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid #e5e7eb;
+}
+.cdone-card-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+.cdone-card-value { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+
+.cdone-btn-line {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid #d1d5db;
+  background: #fff;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 16px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+.cdone-btn-line:hover { background: #f9fafb; }
+.cdone-btn-line:active { transform: scale(0.98); }
+
+.cdone-btn-wechat {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(7,193,96,0.25);
+  transition: all 0.2s;
+}
+.cdone-btn-wechat:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(7,193,96,0.35); }
+.cdone-btn-wechat:active { transform: scale(0.98); }
+.cdone-btn-wechat i { font-size: 18px; }
+
+.cdone-hint { text-align: center; font-size: 11px; color: var(--text-light); margin-top: 12px; line-height: 1.6; }

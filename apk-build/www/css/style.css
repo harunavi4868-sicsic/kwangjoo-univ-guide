@@ -2341,3 +2341,80 @@ textarea.form-control { min-height: 90px; resize: vertical; }
   margin-bottom: 10px;
   line-height: 1.5;
 }
+/* ==================== 학과 안내 — 대학별 카테고리 ==================== */
+.college-directory {
+  padding: 0 0 24px;
+}
+.college-section {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+.college-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #1F5538 0%, #2E7D4F 50%, #246337 100%);
+  color: #fff;
+}
+.college-char {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  padding: 4px;
+}
+.college-emoji {
+  width: 52px;
+  height: 52px;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.18);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.college-name {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.college-name-emoji { margin-right: 4px; }
+
+.college-depts {
+  padding: 8px 4px;
+}
+.college-dept-item {
+  display: flex;
+  align-items: center;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-bottom: 1px solid #f3f4f6;
+  position: relative;
+}
+.college-dept-item:last-child { border-bottom: none; }
+.college-dept-item::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 18px;
+}
+.college-dept-transfer { color: var(--text-secondary); }
+.college-transfer-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 2px 7px;
+  border-radius: 5px;
+}

@@ -546,23 +546,70 @@ function selectCalcDept(v) {
 // ==================== 03 학과안내 ====================
 let deptActiveTab = 'bilingual';
 
+// 대학별 카테고리 구조 (대표님 새 구조)
+const COLLEGE_DIRECTORY = [
+  {
+    name: '보건복지대학',
+    icon: 'assets/colleges/health-welfare.png',
+    emoji: '🏥',
+    freshman: ['보건행정학과', '사회복지학부', '식품영양학과', '반려동물보건산업학과'],
+    transferOnly: ['언어치료학과', '응급구조학과'],
+  },
+  {
+    name: '문화산업대학',
+    icon: 'assets/colleges/culture-industry.png',
+    emoji: '🎨',
+    freshman: ['스포츠과학부', '태권도학과', '시각영상디자인학과', '산업디자인학과', '인테리어디자인학과', '패션주얼리디자인학과', '뷰티미용학과', '사진영상미디어학과', '문예창작과', '항공서비스학과', '호텔조리제과제빵학과'],
+    transferOnly: ['호텔관광경영학부', '사진영상학과'],
+  },
+  {
+    name: '인문사회과학대학',
+    icon: 'assets/colleges/humanities-social.png',
+    emoji: '📚',
+    freshman: ['청소년상담·평생교육학과', '심리학과', '경찰행정학과', '소방행정학과', '문헌정보학과', '경영학과', '회계세무학과', '무역유통학과', '도시·부동산학과'],
+    transferOnly: ['사이버보안경찰학과'],
+  },
+  {
+    name: '공과대학',
+    icon: 'assets/colleges/engineering.png',
+    emoji: '⚙️',
+    freshman: ['건축학과 (5년제)', '건축공학과', '컴퓨터공학과', 'AI소프트웨어학과', '전기공학과', '토목공학과', '기계자동차공학과'],
+    transferOnly: [],
+  },
+  {
+    name: 'AI앙트십대학',
+    icon: null, // .ai 파일 변환 실패 → 이모지만
+    emoji: '🚀',
+    freshman: ['글로벌콘텐츠학부', '창의융합학부', '글로컬미래설계학부', '기초교양학부'],
+    transferOnly: [],
+  },
+];
+
 function renderDept() {
   const body = document.getElementById('body-dept');
   if (!body) return;
+  const zh = currentLang === 'zh', en = currentLang === 'en';
+
+  const transferLabel = zh ? '转学' : (en ? 'Transfer' : '편입');
 
   body.innerHTML = `
     <div class="screen-hero">
       <div class="screen-hero-title">${t('deptHeroTitle')}</div>
       <div class="screen-hero-sub">${t('deptHeroSub')}</div>
     </div>
-    <div class="dept-tabs">
-      <button class="dept-tab-btn ${deptActiveTab === 'bilingual' ? 'active' : ''}"
-        onclick="switchDeptTab('bilingual')">${t('tabBilingual')}</button>
-      <button class="dept-tab-btn ${deptActiveTab === 'korean' ? 'active' : ''}"
-        onclick="switchDeptTab('korean')">${t('tabKorean')}</button>
-    </div>
-    <div class="dept-card-list" id="dept-card-list">
-      ${renderDeptCards(DEPARTMENTS[deptActiveTab])}
+    <div class="college-directory">
+      ${COLLEGE_DIRECTORY.map(c => `
+        <div class="college-section">
+          <div class="college-header">
+            ${c.icon ? `<img class="college-char" src="${c.icon}" alt="" onerror="this.style.display='none'">` : `<div class="college-emoji">${c.emoji}</div>`}
+            <div class="college-name"><span class="college-name-emoji">${c.emoji}</span> ${c.name}</div>
+          </div>
+          <div class="college-depts">
+            ${c.freshman.map(d => `<div class="college-dept-item">${d}</div>`).join('')}
+            ${c.transferOnly.map(d => `<div class="college-dept-item college-dept-transfer">${d} <span class="college-transfer-badge">${transferLabel}</span></div>`).join('')}
+          </div>
+        </div>
+      `).join('')}
     </div>
   `;
 }

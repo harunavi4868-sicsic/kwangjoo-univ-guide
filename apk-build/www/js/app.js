@@ -310,11 +310,11 @@ function renderCost() {
   const seoulTuition = 700;
   const seoulDorm = 125; // 평균
   const seoul4yr = 8100;
-  const gu4yr = Math.round(total * 8); // 4년 = 8학기
+  const gu4yr = 4000; // 광주대 4년 총비용 (고정값)
 
   const compareRows = [
     {
-      label: currentLang === 'zh' ? '年学费' : (currentLang === 'en' ? 'Yearly tuition' : '연간 등록금'),
+      label: currentLang === 'zh' ? '入学注册费' : (currentLang === 'en' ? 'Entry tuition' : '입학 등록금'),
       seoul: `약 ${seoulTuition}만원 KRW${isForeign ? '<br>' + fv(seoulTuition) : ''}`,
       gu: `약 ${tuition}만원 KRW${isForeign ? '<br>' + fv(tuition) : ''}`
     },
@@ -332,11 +332,6 @@ function renderCost() {
       label: currentLang === 'zh' ? '4年总费用' : (currentLang === 'en' ? '4-year total' : '4년 총비용'),
       seoul: `<span class="tag-highlight">~${seoul4yr.toLocaleString()}만원</span>${isForeign ? '<br>' + fv(seoul4yr) : ''}`,
       gu: `<span class="tag-highlight" style="background:var(--success);color:white">~${gu4yr.toLocaleString()}만원</span>${isForeign ? '<br>' + fv(gu4yr) : ''}`
-    },
-    {
-      label: currentLang === 'zh' ? '每年招募' : (currentLang === 'en' ? 'Admissions/year' : '연간 모집'),
-      seoul: '2회',
-      gu: '4회'
     },
   ];
 

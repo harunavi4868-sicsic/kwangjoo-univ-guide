@@ -1438,6 +1438,7 @@ function renderConsult() {
 
       <div class="consult-pane consult-done-v2" id="consult-pane-done" style="display:none;">
         <div class="cdone-hero">
+          <img class="cdone-mascot" src="assets/colleges/gwangju-mascot.png" alt="GU mascot" onerror="this.style.display='none'">
           <div class="cdone-check"><i class="fas fa-check"></i></div>
           <div class="cdone-title">${zh ? '申请已完成！' : (en ? 'Request Submitted!' : '신청이 완료됐어요!')}</div>
           <div class="cdone-sub" id="cdone-channel-msg">${zh ? '我们将通过微信在24小时内联系您' : (en ? 'We will contact you via WeChat within 24 hours' : '담당자가 위챗으로 24시간 내 연락드려요')}</div>
@@ -1457,20 +1458,15 @@ function renderConsult() {
         <button class="cdone-btn-wechat" onclick="openWeChatChat()">
           <i class="fab fa-weixin"></i> ${zh ? '微信咨询' : (en ? 'WeChat Consult' : '위챗 상담 바로하기')}
         </button>
-        <div class="cdone-btn-hint">${zh ? '点击按钮将打开微信APP' : (en ? 'Tap to open WeChat app' : '버튼 클릭 시 위챗 앱이 열려요')}</div>
 
         <button class="cdone-btn-telegram" onclick="openTelegramChat()">
           <i class="fab fa-telegram-plane"></i> ${zh ? 'Telegram 咨询' : (en ? 'Telegram Consult' : '텔레그램 상담 바로하기')}
         </button>
-        <div class="cdone-btn-hint">${zh ? '点击按钮将打开Telegram' : (en ? 'Tap to open Telegram' : '버튼 클릭 시 텔레그램 앱이 열려요')}</div>
 
         <button class="cdone-btn-kakao" onclick="openKakaoChat()">
           <svg class="cdone-kakao-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.79 5.35 4.5 6.78V22l4.18-2.46c.43.04.87.06 1.32.06 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
           ${zh ? 'KakaoTalk 咨询' : (en ? 'KakaoTalk Consult' : '카카오톡 상담 바로하기')}
         </button>
-        <div class="cdone-btn-hint">${zh ? '点击按钮将打开KakaoTalk' : (en ? 'Tap to open KakaoTalk' : '버튼 클릭 시 카카오톡 앱이 열려요')}</div>
-
-        <div class="cdone-hint">${zh ? '오이자 광州大留学中心' : (en ? 'Osori Gwangju Study Center' : '오이자 광주대 유학센터')}</div>
       </div>
     </div>
   `;

@@ -174,7 +174,7 @@ function renderScreen(screenId) {
     case 'screen-campus': renderCampus(); break;
     case 'screen-career': renderCareer(); break;
     case 'screen-qna': renderQnA(); break;
-    case 'screen-apply': renderApply(); break;
+    case 'screen-apply': renderConsult(); break;
   }
   // Update screen header i18n
   const screen = document.getElementById(screenId);
@@ -1187,7 +1187,199 @@ async function submitStudentQ() {
   }
 }
 
-// ==================== 입학신청 ====================
+// ==================== 입학 상담 신청 (한 화면 폼) ====================
+function renderConsult() {
+  const body = document.getElementById('body-apply');
+  if (!body) return;
+  const L = currentLang, zh = L === 'zh', en = L === 'en';
+
+  body.innerHTML = `
+    <div class="consult-container">
+      <div class="consult-header">
+        <img class="consult-logo" src="assets/icons/gu-logo-ko.png" alt="GU" onerror="this.style.display='none'">
+        <div class="consult-header-text">
+          <div class="consult-school">${zh ? '光州大学校' : (en ? 'Gwangju University' : '광주대학교')}</div>
+          <div class="consult-school-sub">${zh ? '留学官方咨询' : (en ? 'Study Abroad Consultation' : '광주유학 입학상담')}</div>
+        </div>
+      </div>
+
+      <div class="consult-tabs">
+        <div class="consult-tab active" data-pane="form">${zh ? '申请' : (en ? 'Apply' : '신청하기')}</div>
+        <div class="consult-tab" data-pane="done">${zh ? '完成' : (en ? 'Done' : '완료')}</div>
+      </div>
+
+      <div class="consult-pane" id="consult-pane-form">
+        <h2 class="consult-title">${zh ? '入学咨询申请' : (en ? 'Consultation Request' : '입학 상담 신청')}</h2>
+
+        <div class="consult-field">
+          <label class="consult-label">${zh ? '姓名（中文）' : (en ? 'Name' : '이름(중문)')}</label>
+          <input type="text" class="consult-input" id="ct-name" placeholder="${zh ? '例：王小明' : (en ? 'e.g. Wang Xiaoming' : '예: 王小明')}" oninput="updateConsultSubmitState()">
+        </div>
+
+        <div class="consult-field">
+          <label class="consult-label">${zh ? '关注课程' : (en ? 'Track' : '관심 과정')}</label>
+          <div class="consult-btn-row">
+            <button type="button" class="consult-btn active" data-track="학위과정" onclick="setConsultTrack(this)">${zh ? '学位课程' : (en ? 'Degree' : '학위과정')}</button>
+            <button type="button" class="consult-btn" data-track="어학연수" onclick="setConsultTrack(this)">${zh ? '语言研修' : (en ? 'Language' : '어학연수')}</button>
+          </div>
+        </div>
+
+        <div class="consult-field">
+          <label class="consult-label">TOPIK ${zh ? '级别' : (en ? 'Level' : '급수')}</label>
+          <div class="consult-btn-row">
+            <button type="button" class="consult-btn active" data-topik="0" onclick="setConsultTopik(this)">${zh ? '无' : (en ? 'None' : '없음')}</button>
+            <button type="button" class="consult-btn" data-topik="2" onclick="setConsultTopik(this)">1~2${zh ? '级' : (en ? '' : '급')}</button>
+            <button type="button" class="consult-btn" data-topik="3" onclick="setConsultTopik(this)">3${zh ? '级' : (en ? '' : '급')}</button>
+            <button type="button" class="consult-btn" data-topik="6" onclick="setConsultTopik(this)">4-6${zh ? '级' : (en ? '' : '급')}</button>
+          </div>
+        </div>
+
+        <div class="consult-field">
+          <label class="consult-label">${zh ? '联系方式' : (en ? 'Contact' : '연락처')}</label>
+          <div class="consult-btn-row">
+            <button type="button" class="consult-btn active" data-ctype="WeChat" onclick="setConsultContactType(this)">WeChat</button>
+            <button type="button" class="consult-btn" data-ctype="Phone" onclick="setConsultContactType(this)">Phone</button>
+          </div>
+          <input type="text" class="consult-input" id="ct-contact" placeholder="${zh ? '请输入微信ID' : (en ? 'Enter WeChat ID' : '위챗 ID를 입력하세요')}" oninput="updateConsultSubmitState()">
+        </div>
+
+        <div class="consult-agree-group">
+          <label class="consult-check">
+            <input type="checkbox" id="ct-agree1" onchange="updateConsultSubmitState()">
+            <span class="consult-check-box"></span>
+            <span class="consult-check-text">
+              <strong>${zh ? '个人信息收集·使用同意' : (en ? 'Personal Info Collection' : '개인정보 수집·이용 동의')}</strong> <em class="consult-required">[${zh ? '必须' : (en ? 'Required' : '필수')}]</em>
+              <small>${zh ? '姓名、联系方式 - 仅用于入学咨询' : (en ? 'Name, contact - for consultation only' : '성명, 연락처를 입학 상담 목적으로 수집')}</small>
+            </span>
+          </label>
+          <label class="consult-check">
+            <input type="checkbox" id="ct-agree2">
+            <span class="consult-check-box"></span>
+            <span class="consult-check-text">
+              <strong>${zh ? '营销信息接收同意' : (en ? 'Marketing Info' : '마케팅 정보 수신 동의')}</strong> <em class="consult-optional">[${zh ? '可选' : (en ? 'Optional' : '선택')}]</em>
+            </span>
+          </label>
+          <label class="consult-check">
+            <input type="checkbox" id="ct-agree3">
+            <span class="consult-check-box"></span>
+            <span class="consult-check-text">
+              <strong>${zh ? '微信通知接收同意' : (en ? 'WeChat Notification' : '위챗 알림 수신 동의')}</strong> <em class="consult-optional">[${zh ? '可选' : (en ? 'Optional' : '선택')}]</em>
+            </span>
+          </label>
+        </div>
+
+        <button class="consult-submit" id="ct-submit" disabled onclick="submitConsult()">${zh ? '提交申请' : (en ? 'Submit' : '제출하기')}</button>
+      </div>
+
+      <div class="consult-pane" id="consult-pane-done" style="display:none;">
+        <div class="consult-done-icon">✓</div>
+        <h3 class="consult-done-title">${zh ? '申请已提交！' : (en ? 'Request Submitted!' : '신청이 완료되었습니다!')}</h3>
+        <p class="consult-done-sub">${zh ? '24小时内将与您联系' : (en ? 'We will contact you within 24 hours' : '24시간 내 연락드리겠습니다')}</p>
+        <button class="consult-back-btn" onclick="goBack()">${zh ? '返回首页' : (en ? 'Back to Home' : '홈으로 돌아가기')}</button>
+      </div>
+    </div>
+  `;
+
+  window._consultState = { track: '학위과정', topik: 0, contactType: 'WeChat' };
+  window._consultSubmitted = false;
+
+  body.querySelectorAll('.consult-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.pane === 'done' && !window._consultSubmitted) return;
+      body.querySelectorAll('.consult-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      body.querySelectorAll('.consult-pane').forEach(p => p.style.display = 'none');
+      const target = document.getElementById('consult-pane-' + tab.dataset.pane);
+      if (target) target.style.display = 'block';
+    });
+  });
+}
+
+function setConsultTrack(el) {
+  el.parentElement.querySelectorAll('.consult-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (window._consultState) window._consultState.track = el.dataset.track;
+}
+function setConsultTopik(el) {
+  el.parentElement.querySelectorAll('.consult-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (window._consultState) window._consultState.topik = parseInt(el.dataset.topik);
+}
+function setConsultContactType(el) {
+  el.parentElement.querySelectorAll('.consult-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (window._consultState) window._consultState.contactType = el.dataset.ctype;
+  const isWe = el.dataset.ctype === 'WeChat';
+  const zh = currentLang === 'zh', en = currentLang === 'en';
+  const ph = isWe
+    ? (zh ? '请输入微信ID' : (en ? 'Enter WeChat ID' : '위챗 ID를 입력하세요'))
+    : (zh ? '电话号码 (010-0000-0000)' : (en ? 'Phone (010-0000-0000)' : '전화번호 (010-0000-0000)'));
+  const input = document.getElementById('ct-contact');
+  if (input) input.placeholder = ph;
+}
+function updateConsultSubmitState() {
+  const nameEl = document.getElementById('ct-name');
+  const contactEl = document.getElementById('ct-contact');
+  const agree1El = document.getElementById('ct-agree1');
+  const btn = document.getElementById('ct-submit');
+  if (!nameEl || !contactEl || !agree1El || !btn) return;
+  btn.disabled = !(nameEl.value.trim() && contactEl.value.trim() && agree1El.checked);
+}
+
+async function submitConsult() {
+  const zh = currentLang === 'zh', en = currentLang === 'en';
+  const btn = document.getElementById('ct-submit');
+  btn.disabled = true;
+  const origText = btn.textContent;
+  btn.textContent = zh ? '提交中...' : (en ? 'Submitting...' : '제출 중...');
+
+  const name = document.getElementById('ct-name').value.trim();
+  const contact = document.getElementById('ct-contact').value.trim();
+  const agree2 = document.getElementById('ct-agree2').checked;
+  const agree3 = document.getElementById('ct-agree3').checked;
+  const s = window._consultState || { track: '학위과정', topik: 0, contactType: 'WeChat' };
+
+  const data = {
+    name,
+    nationality: '상담문의',
+    email: 'consult@gwangju.ac.kr',
+    phone_wechat: `${s.contactType}: ${contact}`,
+    topik_level: s.topik,
+    desired_major: s.track,
+    admission_type: '신입',
+    admission_term: '',
+    message: `[관심과정] ${s.track}\n[연락방식] ${s.contactType}\n[마케팅동의] ${agree2 ? 'Y' : 'N'}\n[위챗동의] ${agree3 ? 'Y' : 'N'}`,
+    language: currentLang,
+    status: '접수'
+  };
+
+  try {
+    const sb = getSupabase();
+    if (sb) {
+      const { error } = await sb.from('applications').insert([data]);
+      if (error) throw error;
+    } else {
+      const saved = JSON.parse(localStorage.getItem('gju_consults') || '[]');
+      saved.push({ ...data, id: Date.now(), created_at: new Date().toISOString() });
+      localStorage.setItem('gju_consults', JSON.stringify(saved));
+    }
+    window._consultSubmitted = true;
+    document.querySelectorAll('.consult-tab').forEach(t => t.classList.remove('active'));
+    const doneTab = document.querySelector('.consult-tab[data-pane="done"]');
+    if (doneTab) doneTab.classList.add('active');
+    const formPane = document.getElementById('consult-pane-form');
+    const donePane = document.getElementById('consult-pane-done');
+    if (formPane) formPane.style.display = 'none';
+    if (donePane) donePane.style.display = 'block';
+  } catch (e) {
+    console.error('Consult submit error:', e);
+    btn.disabled = false;
+    btn.textContent = origText;
+    showToast(zh ? '提交失败，请重试。' : (en ? 'Submission failed.' : '제출 실패. 다시 시도해주세요.'));
+  }
+}
+
+// ==================== [DEPRECATED] 기존 입학신청 wizard (사용 안 됨) ====================
 function renderApply() {
   const body = document.getElementById('body-apply');
   if (!body) return;

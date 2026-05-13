@@ -1878,3 +1878,200 @@ textarea.form-control { min-height: 90px; resize: vertical; }
   font-size: 14px;
   line-height: 1.6;
 }
+
+/* ==================== Consult Form (입학 상담 — 새 디자인) ==================== */
+.consult-container { padding: 16px; background: var(--bg-base); min-height: 100%; padding-bottom: 40px; }
+
+.consult-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #1F5538 0%, #2E7D4F 50%, #246337 100%);
+  padding: 18px 20px;
+  border-radius: 16px;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(46,125,79,0.25);
+  margin-bottom: 14px;
+}
+.consult-logo {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 6px;
+  object-fit: contain;
+}
+.consult-header-text { line-height: 1.4; }
+.consult-school { font-size: 17px; font-weight: 800; }
+.consult-school-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 2px; }
+
+.consult-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e5e7eb;
+}
+.consult-tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.consult-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.consult-pane {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.consult-title { font-size: 18px; font-weight: 800; margin-bottom: 18px; color: var(--text-primary); }
+.consult-field { margin-bottom: 16px; }
+.consult-label { display: block; font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+
+.consult-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  background: #fff;
+  color: var(--text-primary);
+}
+.consult-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(46,125,79,0.1);
+}
+.consult-input::placeholder { color: #9ca3af; }
+
+.consult-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.consult-btn {
+  flex: 1;
+  min-width: 60px;
+  padding: 10px 8px;
+  border: 1.5px solid #e5e7eb;
+  background: #fff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.consult-btn:active { transform: scale(0.97); }
+.consult-btn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.consult-agree-group {
+  margin: 18px 0 12px;
+  padding-top: 14px;
+  border-top: 1px dashed #e5e7eb;
+}
+.consult-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.consult-check input { display: none; }
+.consult-check-box {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  margin-top: 1px;
+  position: relative;
+  transition: all 0.2s;
+  background: #fff;
+}
+.consult-check input:checked + .consult-check-box {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.consult-check input:checked + .consult-check-box::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.consult-check-text { font-size: 13px; line-height: 1.5; color: var(--text-primary); }
+.consult-check-text strong { font-weight: 600; }
+.consult-check-text small { display: block; font-size: 11px; color: var(--text-light); margin-top: 3px; }
+.consult-required { font-size: 11px; color: #dc2626; font-style: normal; font-weight: 700; margin-left: 2px; }
+.consult-optional { font-size: 11px; color: var(--text-light); font-style: normal; font-weight: 600; margin-left: 2px; }
+
+.consult-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+.consult-submit:hover:not(:disabled) {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(46,125,79,0.3);
+}
+.consult-submit:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+.consult-done-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 44px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 16px;
+  box-shadow: 0 10px 30px rgba(46,125,79,0.3);
+}
+.consult-done-title { text-align: center; font-size: 19px; font-weight: 800; margin-bottom: 8px; color: var(--text-primary); }
+.consult-done-sub { text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; }
+.consult-back-btn {
+  display: block;
+  margin: 0 auto;
+  padding: 12px 32px;
+  border: 1.5px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.consult-back-btn:hover { background: var(--primary); color: #fff; }

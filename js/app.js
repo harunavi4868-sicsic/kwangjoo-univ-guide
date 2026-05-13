@@ -4,9 +4,11 @@
 let screenHistory = [];
 let noticeIndex = 0;
 let noticeTimer = null;
-let calcSelectedTopik = 0; // 0=없음 / 1=1-2 / 2=3급 / 3=4 / 4=5 / 5=6
-let calcSelectedAdmType = '신입학'; // 신입학 / 편입학
-let calcSelectedDegree = '학사'; // 학사 / 석사
+let calcSelectedTopik = 0;
+let calcSelectedAdmType = '신입학';
+let calcSelectedDegree = '학사';
+let calcSelectedTrack = '한국어';      // 한국어 / 중국어
+let calcSelectedGrade = 3;              // 편입학 학년 (3 / 4)
 let calcSelectedCollegeIdx = -1;
 let calcSelectedDeptIdx = -1;
 
@@ -276,14 +278,22 @@ function renderCost() {
   const topikLabels = [t('topikNone'), t('topik12'), t('topik3'), t('topik4'), t('topik5'), t('topik6')];
   const topikValues = [0, 0, 40, 100, 100, 100];
 
-  const selIdx = calcSelectedTopik;
-  const discountPct = topikValues[selIdx];
+  // 중국어트랙이면 TOPIK 할인 0% 강제
+  const topikActive = calcSelectedTrack === '한국어';
+  const discountPct = topikActive ? topikValues[calcSelectedTopik] : 0;
 
-  // 선택된 학과의 등록금 (선택 안 했으면 TUITION_BASE 기본값)
-  const colleges = (calcSelectedDegree === '학사') ? COLLEGES_TUITION : GRADUATE_COLLEGES;
+  // 필터링된 대학·학과 데이터 (admType+degree+track 기준)
+  const colleges = getTuitionColleges(calcSelectedAdmType, calcSelectedDegree, calcSelectedTrack);
   const selCollege = (calcSelectedCollegeIdx >= 0 && colleges[calcSelectedCollegeIdx]) ? colleges[calcSelectedCollegeIdx] : null;
   const selDept = (selCollege && calcSelectedDeptIdx >= 0 && selCollege.departments[calcSelectedDeptIdx]) ? selCollege.departments[calcSelectedDeptIdx] : null;
   const tuitionBase = (selDept && selDept.tuition != null) ? selDept.tuition : TUITION_BASE;
+
+  // 편입학이면 선택 학과의 grades 확인 (3·4 또는 3만)
+  const availableGrades = (calcSelectedAdmType === '편입학' && selDept && selDept.grades) ? selDept.grades : null;
+  // 선택한 학년이 가능 목록에 없으면 첫 번째로 보정
+  if (availableGrades && !availableGrades.includes(calcSelectedGrade)) {
+    calcSelectedGrade = availableGrades[0];
+  }
 
   const tuition = Math.round(tuitionBase * (1 - discountPct / 100) * 10) / 10;
   const discountAmt = Math.round(tuitionBase * discountPct / 100 * 10) / 10;
@@ -375,36 +385,54 @@ function renderCost() {
 
       <!-- TOPIK -->
       <div class="calc-sub-label">${t('calcSelectLabel')}</div>
-      <div class="topik-selector">
+      <div class="topik-selector ${!topikActive ? 'topik-disabled' : ''}">
         ${topikLabels.map((label, i) => `
-          <button class="topik-btn ${i === calcSelectedTopik ? 'active' : ''}"
+          <button class="topik-btn ${i === calcSelectedTopik && topikActive ? 'active' : ''}" ${!topikActive ? 'disabled' : ''}
             onclick="selectTopik(${i})">${label}</button>
         `).join('')}
       </div>
+      ${!topikActive ? `<div class="topik-disabled-hint">${currentLang === 'zh' ? '中文课程不适用TOPIK奖学金。' : (en ? 'Chinese track is not eligible for TOPIK scholarship.' : '중국어트랙은 TOPIK 장학금이 적용되지 않습니다.')}</div>` : ''}
 
       <!-- 입학구분 -->
-      <div class="calc-sub-label">${currentLang === 'zh' ? '入学类型' : (currentLang === 'en' ? 'Admission Type' : '입학구분')}</div>
+      <div class="calc-sub-label">${currentLang === 'zh' ? '入学类型' : (en ? 'Admission Type' : '입학구분')}</div>
       <div class="topik-selector">
-        <button class="topik-btn ${calcSelectedAdmType === '신입학' ? 'active' : ''}" onclick="selectAdmType('신입학')">${currentLang === 'zh' ? '新入学' : (currentLang === 'en' ? 'Freshman' : '신입학')}</button>
-        <button class="topik-btn ${calcSelectedAdmType === '편입학' ? 'active' : ''}" onclick="selectAdmType('편입학')">${currentLang === 'zh' ? '转学' : (currentLang === 'en' ? 'Transfer' : '편입학')}</button>
+        <button class="topik-btn ${calcSelectedAdmType === '신입학' ? 'active' : ''}" onclick="selectAdmType('신입학')">${currentLang === 'zh' ? '新入学' : (en ? 'Freshman' : '신입학')}</button>
+        <button class="topik-btn ${calcSelectedAdmType === '편입학' ? 'active' : ''}" onclick="selectAdmType('편입학')">${currentLang === 'zh' ? '转学' : (en ? 'Transfer' : '편입학')}</button>
       </div>
 
       <!-- 학위과정 -->
-      <div class="calc-sub-label">${currentLang === 'zh' ? '学位课程' : (currentLang === 'en' ? 'Degree' : '학위과정')}</div>
+      <div class="calc-sub-label">${currentLang === 'zh' ? '学位课程' : (en ? 'Degree' : '학위과정')}</div>
       <div class="topik-selector">
-        <button class="topik-btn ${calcSelectedDegree === '학사' ? 'active' : ''}" onclick="selectDegree('학사')">${currentLang === 'zh' ? '学士' : (currentLang === 'en' ? 'Bachelor' : '학사')}</button>
-        <button class="topik-btn ${calcSelectedDegree === '석사' ? 'active' : ''}" onclick="selectDegree('석사')">${currentLang === 'zh' ? '硕士' : (currentLang === 'en' ? 'Master' : '석사')}</button>
+        <button class="topik-btn ${calcSelectedDegree === '학사' ? 'active' : ''}" onclick="selectDegree('학사')">${currentLang === 'zh' ? '学士' : (en ? 'Bachelor' : '학사')}</button>
+        <button class="topik-btn ${calcSelectedDegree === '석사' ? 'active' : ''}" onclick="selectDegree('석사')">${currentLang === 'zh' ? '硕士' : (en ? 'Master' : '석사')}</button>
       </div>
 
+      <!-- 트랙 -->
+      <div class="calc-sub-label">${currentLang === 'zh' ? '语言课程' : (en ? 'Track' : '트랙')}</div>
+      <div class="topik-selector">
+        <button class="topik-btn ${calcSelectedTrack === '한국어' ? 'active' : ''}" onclick="selectTrack('한국어')">${currentLang === 'zh' ? '韩语课程' : (en ? 'Korean Track' : '한국어트랙')}</button>
+        <button class="topik-btn ${calcSelectedTrack === '중국어' ? 'active' : ''}" onclick="selectTrack('중국어')">${currentLang === 'zh' ? '中文课程' : (en ? 'Chinese Track' : '중국어트랙')}</button>
+      </div>
+
+      ${availableGrades ? `
+        <!-- 학년 (편입학 + 학과 선택 후) -->
+        <div class="calc-sub-label">${currentLang === 'zh' ? '入学年级' : (en ? 'Entry Grade' : '편입 학년')}</div>
+        <div class="topik-selector">
+          ${availableGrades.map(g => `
+            <button class="topik-btn ${g === calcSelectedGrade ? 'active' : ''}" onclick="selectGrade(${g})">${g}${currentLang === 'zh' ? '年级' : (en ? 'Y' : '학년')}</button>
+          `).join('')}
+        </div>
+      ` : ''}
+
       <!-- 지원대학 -->
-      <div class="calc-sub-label">${currentLang === 'zh' ? '申请大学' : (currentLang === 'en' ? 'College' : '지원대학')}</div>
+      <div class="calc-sub-label">${currentLang === 'zh' ? '申请大学' : (en ? 'College' : '지원대학')}</div>
       <select class="calc-select" id="calc-college" onchange="selectCalcCollege(this.value)">
         <option value="-1">${currentLang === 'zh' ? '请先选择大学' : (en ? 'Select college first' : '먼저 대학을 선택하세요')}</option>
         ${colleges.map((c, i) => `<option value="${i}" ${i === calcSelectedCollegeIdx ? 'selected' : ''}>${c.name}</option>`).join('')}
       </select>
 
       <!-- 지원학과 -->
-      <div class="calc-sub-label">${currentLang === 'zh' ? '申请学科' : (currentLang === 'en' ? 'Department' : '지원학과')}</div>
+      <div class="calc-sub-label">${currentLang === 'zh' ? '申请学科' : (en ? 'Department' : '지원학과')}</div>
       <select class="calc-select" id="calc-dept" onchange="selectCalcDept(this.value)" ${!selCollege ? 'disabled' : ''}>
         <option value="-1">${currentLang === 'zh' ? '请选择学科' : (en ? 'Select department' : '학과를 선택하세요')}</option>
         ${selCollege ? selCollege.departments.map((d, i) => `<option value="${i}" ${i === calcSelectedDeptIdx ? 'selected' : ''}>${d.name}${d.tuition == null ? ' (추후 확인)' : ''}</option>`).join('') : ''}
@@ -490,9 +518,19 @@ function selectAdmType(v) {
 }
 function selectDegree(v) {
   calcSelectedDegree = v;
-  // 학위과정 바뀌면 대학/학과 초기화
   calcSelectedCollegeIdx = -1;
   calcSelectedDeptIdx = -1;
+  renderCost();
+}
+function selectTrack(v) {
+  calcSelectedTrack = v;
+  // 트랙 바뀌면 대학/학과 초기화 (필터링 결과가 달라지므로)
+  calcSelectedCollegeIdx = -1;
+  calcSelectedDeptIdx = -1;
+  renderCost();
+}
+function selectGrade(g) {
+  calcSelectedGrade = g;
   renderCost();
 }
 function selectCalcCollege(v) {

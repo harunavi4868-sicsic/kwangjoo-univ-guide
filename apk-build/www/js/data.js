@@ -519,3 +519,114 @@ const GRADUATE_COLLEGES = [
     ].map(n => ({ name: n, tuition: null }))
   },
 ];
+// ==================== 학과 등록금 레코드 v2 (트랙·학년 포함) ====================
+// 단위: 만원 (3,744,000원 → 374.4)
+// 신입학(freshman): 트랙별 등록금
+// 편입학(transfer): 트랙별 + 학년(3·4)별 가능 여부
+const TUITION_RECORDS = [
+  // ============ 신입학 · 학사 ============
+  // 보건복지대학
+  { admType:'신입학', degree:'학사', college:'보건복지대학', dept:'보건행정학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'보건복지대학', dept:'사회복지학부', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'보건복지대학', dept:'식품영양학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'보건복지대학', dept:'반려동물보건산업학과', track:'한국어', tuition:374.4 },
+  // 문화산업대학
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'스포츠과학부', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'태권도학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'시각영상디자인학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'산업디자인학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'인테리어디자인학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'패션주얼리디자인학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'뷰티미용학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'사진영상미디어학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'호텔조리제과제빵학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'문예창작과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'문화산업대학', dept:'항공서비스학과', track:'한국어', tuition:316.7 },
+  // 인문사회과학대학
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'청소년상담·평생교육학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'심리학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'경찰행정학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'소방행정학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'문헌정보학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'경영학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'회계세무학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'무역유통학과', track:'한국어', tuition:316.7 },
+  { admType:'신입학', degree:'학사', college:'인문사회과학대학', dept:'도시·부동산학과', track:'한국어', tuition:316.7 },
+  // 공과대학
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'건축학과(5년제)', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'건축공학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'컴퓨터공학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'AI소프트웨어학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'전기공학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'토목공학과', track:'한국어', tuition:374.4 },
+  { admType:'신입학', degree:'학사', college:'공과대학', dept:'기계자동차공학과', track:'한국어', tuition:374.4 },
+  // AI인재대학
+  { admType:'신입학', degree:'학사', college:'AI인재대학', dept:'글로벌콘텐츠학부', track:'한국어', tuition:316.7 },
+
+  // ============ 편입학 · 학사 ============
+  // 보건복지대학 (한국어 only)
+  { admType:'편입학', degree:'학사', college:'보건복지대학', dept:'사회복지학부', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'보건복지대학', dept:'언어치료학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'보건복지대학', dept:'식품영양학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'보건복지대학', dept:'보건행정학부', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'보건복지대학', dept:'응급구조학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  // 문화산업대학
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'스포츠과학부', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'스포츠과학부', track:'중국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'시각영상디자인학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'시각영상디자인학과', track:'중국어', grades:[3], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'산업디자인학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'인테리어디자인학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'패션·주얼리디자인학부', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'뷰티미용학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'뷰티미용학과', track:'중국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'사진영상학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'문예창작과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'호텔관광경영학부', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'항공서비스학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'항공서비스학과', track:'중국어', grades:[3], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'문화산업대학', dept:'호텔조리학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  // 인문사회과학대학
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'청소년상담·평생교육학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'청소년상담·평생교육학과', track:'중국어', grades:[3], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'심리학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'경찰행정학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'소방행정학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'사이버보안경찰학과', track:'한국어', grades:[3,4], tuition:339.4 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'문헌정보학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'경영학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'경영학과', track:'중국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'회계세무학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'무역유통학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'무역유통학과', track:'중국어', grades:[3], tuition:316.7 },
+  { admType:'편입학', degree:'학사', college:'인문사회과학대학', dept:'도시·부동산학과', track:'한국어', grades:[3,4], tuition:316.7 },
+  // 공과대학
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'건축학부(5년·건축공학)', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'컴퓨터공학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'컴퓨터공학과', track:'중국어', grades:[3], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'AI소프트웨어학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'전기공학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'토목공학과', track:'한국어', grades:[3,4], tuition:374.4 },
+  { admType:'편입학', degree:'학사', college:'공과대학', dept:'기계자동차공학부', track:'한국어', grades:[3,4], tuition:374.4 },
+
+  // ============ 석사 (등록금 추후 전달 → null) ============
+  // 일반대학원
+  ...['경영학과','물류유통공영학과','부동산금융학과','호텔외식조리학과','경찰학과','행정학과','유아교육학과','문헌정보학과','문예창작학과','컴퓨터공학과','전기전자공학과','정보통신공학과','토목공학과','건축공학과','디자인학과','사진학과','뷰티미용학과','식품영양학과','의상학과','도시재생·부동산학과','문화콘텐츠학과','미래융합기술공학과','호텔관광경영학과','회계세무학과','방재안전학과'].map(d => ({admType:'신입학', degree:'석사', college:'일반대학원', dept:d, track:'한국어', tuition:null})),
+  // 사회복지전문대학원
+  {admType:'신입학', degree:'석사', college:'사회복지전문대학원', dept:'사회복지학과', track:'한국어', tuition:null},
+  // 보건상담정책대학원
+  ...['AI-X융합학과','보건의료관리학과','임상상담심리학과','정책학과','평생교육학과','한국어교육과','간호학과','임상언어치료학과','작업치료학과','창업학과','아동학과','스포츠지도학과','청소년교육·상담학과'].map(d => ({admType:'신입학', degree:'석사', college:'보건상담정책대학원', dept:d, track:'한국어', tuition:null})),
+].flat();
+
+// 필터 헬퍼: admType+degree+track 조합으로 가능한 (대학, 학과) 추출
+function getTuitionColleges(admType, degree, track) {
+  const filtered = TUITION_RECORDS.filter(r => r.admType === admType && r.degree === degree && r.track === track);
+  const colleges = {};
+  filtered.forEach(r => {
+    if (!colleges[r.college]) colleges[r.college] = [];
+    if (!colleges[r.college].find(d => d.name === r.dept)) {
+      colleges[r.college].push({ name: r.dept, tuition: r.tuition, grades: r.grades || null });
+    }
+  });
+  return Object.entries(colleges).map(([name, departments]) => ({ name, departments }));
+}

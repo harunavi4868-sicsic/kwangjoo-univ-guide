@@ -1453,10 +1453,24 @@ function renderConsult() {
         </div>
 
         <button class="cdone-btn-line" onclick="consultBackHome()">${zh ? '继续浏览APP' : (en ? 'Continue Browsing' : '앱 계속 보기')}</button>
+
         <button class="cdone-btn-wechat" onclick="openWeChatChat()">
           <i class="fab fa-weixin"></i> ${zh ? '微信咨询' : (en ? 'WeChat Consult' : '위챗 상담 바로하기')}
         </button>
-        <div class="cdone-hint">${zh ? '点击按钮将打开微信APP<br>오이자 광州大留学中心' : (en ? 'Tap to open WeChat<br>Osori Gwangju Study Center' : '버튼 클릭 시 위챗 앱이 열려요<br>오이자 광주대 유학센터')}</div>
+        <div class="cdone-btn-hint">${zh ? '点击按钮将打开微信APP' : (en ? 'Tap to open WeChat app' : '버튼 클릭 시 위챗 앱이 열려요')}</div>
+
+        <button class="cdone-btn-telegram" onclick="openTelegramChat()">
+          <i class="fab fa-telegram-plane"></i> ${zh ? 'Telegram 咨询' : (en ? 'Telegram Consult' : '텔레그램 상담 바로하기')}
+        </button>
+        <div class="cdone-btn-hint">${zh ? '点击按钮将打开Telegram' : (en ? 'Tap to open Telegram' : '버튼 클릭 시 텔레그램 앱이 열려요')}</div>
+
+        <button class="cdone-btn-kakao" onclick="openKakaoChat()">
+          <svg class="cdone-kakao-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.79 5.35 4.5 6.78V22l4.18-2.46c.43.04.87.06 1.32.06 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+          ${zh ? 'KakaoTalk 咨询' : (en ? 'KakaoTalk Consult' : '카카오톡 상담 바로하기')}
+        </button>
+        <div class="cdone-btn-hint">${zh ? '点击按钮将打开KakaoTalk' : (en ? 'Tap to open KakaoTalk' : '버튼 클릭 시 카카오톡 앱이 열려요')}</div>
+
+        <div class="cdone-hint">${zh ? '오이자 광州大留学中心' : (en ? 'Osori Gwangju Study Center' : '오이자 광주대 유학센터')}</div>
       </div>
     </div>
   `;
@@ -1680,11 +1694,20 @@ async function copyWeChatId(btn) {
 }
 
 function launchWeChatApp() {
-  // 클립보드 복사도 함께 (사용자 편의)
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(WECHAT_ID).catch(() => {});
   }
   try { window.location.href = 'weixin://'; } catch (e) {}
+}
+
+// 텔레그램 — t.me 링크는 텔레그램 앱이 설치되어 있으면 자동 진입
+function openTelegramChat() {
+  window.open('https://t.me/yjlee_helen', '_blank', 'noopener');
+}
+
+// 카카오톡 오픈채팅방
+function openKakaoChat() {
+  window.open('https://invite.kakao.com/tc/WVBftsnCf6', '_blank', 'noopener');
 }
 
 // 완료화면에서 홈으로 — 신청 상태 초기화

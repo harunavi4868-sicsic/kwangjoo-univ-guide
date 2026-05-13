@@ -2429,3 +2429,56 @@ textarea.form-control { min-height: 90px; resize: vertical; }
 }
 .college-dept-transfer .college-transfer-badge { margin-left: 0; margin-right: 8px; }
 .college-dept-transfer { padding-right: 18px; }
+/* ==================== Consult Done — 텔레그램 / 카카오톡 버튼 ==================== */
+.cdone-btn-telegram {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: linear-gradient(135deg, #229ED9 0%, #1e88c4 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(34,158,217,0.25);
+  transition: all 0.2s;
+}
+.cdone-btn-telegram:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(34,158,217,0.35); }
+.cdone-btn-telegram:active { transform: scale(0.98); }
+.cdone-btn-telegram i { font-size: 18px; }
+
+.cdone-btn-kakao {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #FEE500;
+  color: #3C1E1E;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(254,229,0,0.35);
+  transition: all 0.2s;
+}
+.cdone-btn-kakao:hover { transform: translateY(-1px); background: #fdd900; box-shadow: 0 10px 26px rgba(254,229,0,0.45); }
+.cdone-btn-kakao:active { transform: scale(0.98); }
+.cdone-kakao-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.cdone-btn-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-light);
+  margin: -4px 0 14px;
+}

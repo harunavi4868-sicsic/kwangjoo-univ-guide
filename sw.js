@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gju-guide-v16';
+const CACHE_NAME = 'gju-guide-v17';
 const ASSETS = [
   '/',
   '/index.html',

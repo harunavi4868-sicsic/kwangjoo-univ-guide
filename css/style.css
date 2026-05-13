@@ -349,7 +349,7 @@ img { max-width: 100%; height: auto; }
 }
 .cta-badge {
   background: var(--accent);
-  color: #fff;
+  color: #111;
   font-size: 12px;
   font-weight: 700;
   padding: 5px 12px;
@@ -452,7 +452,7 @@ img { max-width: 100%; height: auto; }
   justify-content: center;
   gap: 10px;
   background: var(--accent);
-  color: #fff;
+  color: #111;
   font-size: 15px;
   font-weight: 700;
   padding: 16px;

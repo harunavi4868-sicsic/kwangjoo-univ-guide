@@ -1239,6 +1239,7 @@ function renderConsult() {
           <div class="consult-btn-row">
             <button type="button" class="consult-btn active" data-ctype="WeChat" onclick="setConsultContactType(this)">WeChat</button>
             <button type="button" class="consult-btn" data-ctype="Phone" onclick="setConsultContactType(this)">Phone</button>
+            <button type="button" class="consult-btn" data-ctype="Telegram" onclick="setConsultContactType(this)">Telegram</button>
           </div>
           <input type="text" class="consult-input" id="ct-contact" placeholder="${zh ? '请输入微信ID' : (en ? 'Enter WeChat ID' : '위챗 ID를 입력하세요')}" oninput="updateConsultSubmitState()">
         </div>
@@ -1309,11 +1310,16 @@ function setConsultContactType(el) {
   el.parentElement.querySelectorAll('.consult-btn').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   if (window._consultState) window._consultState.contactType = el.dataset.ctype;
-  const isWe = el.dataset.ctype === 'WeChat';
+  const ctype = el.dataset.ctype;
   const zh = currentLang === 'zh', en = currentLang === 'en';
-  const ph = isWe
-    ? (zh ? '请输入微信ID' : (en ? 'Enter WeChat ID' : '위챗 ID를 입력하세요'))
-    : (zh ? '电话号码 (010-0000-0000)' : (en ? 'Phone (010-0000-0000)' : '전화번호 (010-0000-0000)'));
+  let ph;
+  if (ctype === 'WeChat') {
+    ph = zh ? '请输入微信ID' : (en ? 'Enter WeChat ID' : '위챗 ID를 입력하세요');
+  } else if (ctype === 'Phone') {
+    ph = zh ? '电话号码 (010-0000-0000)' : (en ? 'Phone (010-0000-0000)' : '전화번호 (010-0000-0000)');
+  } else {
+    ph = zh ? '请输入Telegram @用户名' : (en ? 'Enter Telegram @username' : '텔레그램 @username을 입력하세요');
+  }
   const input = document.getElementById('ct-contact');
   if (input) input.placeholder = ph;
 }

@@ -213,10 +213,10 @@ function renderSchool() {
     <!-- 학교 소개 동영상 (최상단) -->
     <div class="school-video-top">
       <div class="school-video-container">
-        <iframe src="https://www.youtube.com/embed/cbIbOrhRwYU?rel=0"
-          frameborder="0" allowfullscreen
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          style="width:100%;aspect-ratio:16/9;border-radius:12px;"></iframe>
+        <video controls preload="metadata" playsinline
+          style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;">
+          <source src="assets/videos/gju-promo-2025.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
 

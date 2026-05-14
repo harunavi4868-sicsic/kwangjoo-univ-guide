@@ -989,17 +989,23 @@ function renderCampus() {
       </div>
     </div>
 
-    <!-- 연락처 -->
+    <!-- 상담 채널 3개 -->
     <div class="section-block">
       <div class="section-block-header">
-        <span class="icon">📞</span>
-        <div class="title">${currentLang === 'zh' ? '宿舍联系方式' : (currentLang === 'en' ? 'Dormitory Contact' : '기숙사 연락처')}</div>
+        <span class="icon">💬</span>
+        <div class="title">${currentLang === 'zh' ? '咨询渠道' : (currentLang === 'en' ? 'Consultation Channels' : '상담 채널')}</div>
       </div>
-      <div class="section-block-body" style="font-size:13px;color:var(--text-secondary);line-height:2;">
-        <div><strong>${currentLang === 'zh' ? '梅园馆' : 'Maewon'}:</strong> 062-670-2802, 2803, 2804, 2815</div>
-        <div><strong>${currentLang === 'zh' ? '师任堂馆' : 'Saimdang'}:</strong> 062-670-2813, 2814</div>
-        <div><strong>Email:</strong> gjdorm@gwangju.ac.kr</div>
-        <div><strong>${currentLang === 'zh' ? '地址' : (currentLang === 'en' ? 'Address' : '주소')}:</strong> ${currentLang === 'zh' ? '光州广域市南区孝德路277号 (61743)' : '광주광역시 남구 효덕로 277 (61743)'}</div>
+      <div class="section-block-body">
+        <button class="cdone-btn-wechat" onclick="openWeChatChat()">
+          <i class="fab fa-weixin"></i> ${currentLang === 'zh' ? '微信咨询' : (currentLang === 'en' ? 'WeChat Consult' : '위챗 상담 바로하기')}
+        </button>
+        <button class="cdone-btn-telegram" onclick="openTelegramChat()">
+          <i class="fab fa-telegram-plane"></i> ${currentLang === 'zh' ? 'Telegram 咨询' : (currentLang === 'en' ? 'Telegram Consult' : '텔레그램 상담 바로하기')}
+        </button>
+        <button class="cdone-btn-kakao" onclick="openKakaoChat()">
+          <svg class="cdone-kakao-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.79 5.35 4.5 6.78V22l4.18-2.46c.43.04.87.06 1.32.06 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+          ${currentLang === 'zh' ? 'KakaoTalk 咨询' : (currentLang === 'en' ? 'KakaoTalk Consult' : '카카오톡 상담 바로하기')}
+        </button>
       </div>
     </div>
 

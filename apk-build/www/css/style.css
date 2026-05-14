@@ -9,7 +9,7 @@
   --text-primary: #111827;
   --text-secondary: #6b7280;
   --text-light: #9ca3af;
-  --bg-base: #f5f6fa;
+  --bg-base: #fbfbfd;
   --bg-card: #ffffff;
   --border: #e5e7eb;
   --radius-sm: 10px;
@@ -30,7 +30,7 @@
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 body {
   font-family: 'Noto Sans KR', 'Noto Sans SC', -apple-system, sans-serif;
-  background: #e8eaf0;
+  background: #f0f3f7;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -1528,7 +1528,7 @@ textarea.form-control { min-height: 90px; resize: vertical; }
 /* ==================== Desktop Enhancement ==================== */
 @media (min-width: 768px) {
   body {
-    background: linear-gradient(135deg, #e8eaf0, #d0d4e0);
+    background: linear-gradient(135deg, #f0f3f7, #d0d4e0);
   }
   #app-wrapper {
     max-width: 430px;

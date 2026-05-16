@@ -1099,6 +1099,25 @@ img { max-width: 100%; height: auto; }
 .job-board-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 
 /* ==================== Q&A ==================== */
+.faq-categories { padding: 12px 16px; display: flex; flex-direction: column; gap: 20px; }
+.faq-category-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(var(--primary-rgb, 26,115,232), 0.08), rgba(var(--primary-rgb, 26,115,232), 0.04));
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 8px;
+}
+.faq-warning {
+  display: inline-block;
+  color: #e53e3e;
+  font-weight: 600;
+  font-size: 11px;
+}
+.faq-answer.open { max-height: 600px; }
+
 .qna-tabs {
   display: flex;
   background: var(--bg-card);
@@ -1159,7 +1178,7 @@ img { max-width: 100%; height: auto; }
   transition: max-height 0.35s ease;
   background: #fafafa;
 }
-.faq-answer.open { max-height: 300px; }
+.faq-answer.open { max-height: 600px; }
 .faq-answer-inner {
   padding: 14px 16px;
   font-size: 12px;

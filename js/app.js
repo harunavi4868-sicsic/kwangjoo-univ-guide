@@ -1196,125 +1196,36 @@ function renderCareer() {
 }
 
 // ==================== 06 Q&A ====================
-let qnaTab = 'faq';
-
 function renderQnA() {
   const body = document.getElementById('body-qna');
   if (!body) return;
 
   body.innerHTML = `
-    <div class="qna-tabs">
-      <button class="qna-tab-btn ${qnaTab === 'faq' ? 'active' : ''}" onclick="switchQnaTab('faq')">${t('tabFaq')}</button>
-      <button class="qna-tab-btn ${qnaTab === 'student' ? 'active' : ''}" onclick="switchQnaTab('student')">${t('tabStudent')}</button>
+    <div class="faq-categories">
+      ${FAQ_CATEGORIES.map((cat, catIdx) => `
+        <div class="faq-category">
+          <div class="faq-category-header">${cat.title}</div>
+          <div class="faq-list">
+            ${cat.items.map((item, itemIdx) => {
+              const idx = `${catIdx}-${itemIdx}`;
+              return `
+                <div class="faq-item">
+                  <div class="faq-question" id="faq-q-${idx}" onclick="toggleFaq('${idx}')">
+                    <span class="q-icon">Q</span>
+                    <span class="q-text">${item.q}</span>
+                    <i class="fas fa-chevron-right q-arrow"></i>
+                  </div>
+                  <div class="faq-answer" id="faq-a-${idx}">
+                    <div class="faq-answer-inner">${item.a}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('')}
     </div>
-    <div id="qna-content"></div>
   `;
-
-  renderQnaContent();
-}
-
-function switchQnaTab(tab) {
-  qnaTab = tab;
-  renderQnA();
-}
-
-function renderQnaContent() {
-  const container = document.getElementById('qna-content');
-  if (!container) return;
-
-  if (qnaTab === 'faq') {
-    const categories = [...new Set(FAQ_DATA.map(f => f.cat))];
-    container.innerHTML = `
-      <div class="faq-list">
-        ${FAQ_DATA.map((faq, i) => `
-          <div class="faq-item">
-            <div class="faq-question" id="faq-q-${i}" onclick="toggleFaq(${i})">
-              <span class="q-icon">Q</span>
-              <span class="q-text">${currentLang === 'zh' ? faq.qZh : faq.q}</span>
-              <i class="fas fa-chevron-right q-arrow"></i>
-            </div>
-            <div class="faq-answer" id="faq-a-${i}">
-              <div class="faq-answer-inner">
-                ${currentLang === 'zh' ? faq.aZh : faq.a}
-                <div class="faq-answerer">
-                  <div class="avatar ${faq.studentAnswer ? 'student' : ''}">${faq.studentAnswer ? '★' : 'A'}</div>
-                  <span>${faq.answerer}</span>
-                  ${faq.studentAnswer ? `<span class="badge badge-yellow" style="margin-left:4px;">${currentLang === 'zh' ? '在校生' : (currentLang === 'en' ? 'Student' : '재학생 답변')}</span>` : ''}
-                </div>
-              </div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  } else {
-    // Student answers only
-    const studentFaqs = FAQ_DATA.filter(f => f.studentAnswer);
-    container.innerHTML = `
-      <div class="student-answers">
-        ${studentFaqs.map((faq, i) => {
-          const initials = faq.answerer.charAt(0);
-          return `
-            <div class="student-answer-card">
-              <div class="student-card-header">
-                <div class="student-avatar">${initials}</div>
-                <div>
-                  <div class="student-name">${faq.answerer}</div>
-                  <div class="student-info">${currentLang === 'zh' ? '在校生直接解答' : (currentLang === 'en' ? 'Direct answer from student' : '재학생 직접 답변')}</div>
-                </div>
-              </div>
-              <div class="student-q">${currentLang === 'zh' ? faq.qZh : faq.q}</div>
-              <div class="student-a">${currentLang === 'zh' ? faq.aZh : faq.a}</div>
-            </div>
-          `;
-        }).join('')}
-
-        <!-- 비밀 질문 등록 섹션 -->
-        <div class="section-block" style="margin:0 0 12px;">
-          <div class="section-block-header">
-            <span class="icon">✏️</span>
-            <div class="title">${currentLang === 'zh' ? '向在校生提问（保密）' : (currentLang === 'en' ? 'Ask a Student (Private)' : '재학생에게 질문하기 (비공개)')}</div>
-          </div>
-          <div class="section-block-body">
-            <div class="form-group" style="margin-bottom:8px;">
-              <input type="text" class="form-control" id="sq-nickname" placeholder="${currentLang === 'zh' ? '昵称' : (currentLang === 'en' ? 'Nickname' : '닉네임')}">
-            </div>
-            <div class="form-group" style="margin-bottom:8px;">
-              <input type="password" class="form-control" id="sq-password" placeholder="${currentLang === 'zh' ? '密码（用于查看回复）' : (currentLang === 'en' ? 'Password (to view reply)' : '비밀번호 (답변 확인용)')}">
-            </div>
-            <div class="form-group" style="margin-bottom:8px;">
-              <textarea class="form-control" id="sq-question" style="min-height:60px;" placeholder="${currentLang === 'zh' ? '输入您的问题...' : (currentLang === 'en' ? 'Type your question...' : '궁금한 점을 입력하세요...')}"></textarea>
-            </div>
-            <button onclick="submitPrivateQuestion()" class="form-submit-btn" style="margin-top:4px;">
-              <i class="fas fa-lock"></i>
-              ${currentLang === 'zh' ? '提交保密问题' : (currentLang === 'en' ? 'Submit Private Question' : '비공개 질문 등록')}
-            </button>
-          </div>
-        </div>
-
-        <!-- 내 질문 확인 섹션 -->
-        <div class="section-block" style="margin:0 0 12px;">
-          <div class="section-block-header">
-            <span class="icon">🔍</span>
-            <div class="title">${currentLang === 'zh' ? '查看我的回复' : (currentLang === 'en' ? 'Check My Reply' : '내 답변 확인하기')}</div>
-          </div>
-          <div class="section-block-body">
-            <div class="form-group" style="margin-bottom:8px;">
-              <input type="text" class="form-control" id="sq-check-id" placeholder="${currentLang === 'zh' ? '问题编号' : (currentLang === 'en' ? 'Question ID' : '질문 번호')}">
-            </div>
-            <div class="form-group" style="margin-bottom:8px;">
-              <input type="password" class="form-control" id="sq-check-pw" placeholder="${currentLang === 'zh' ? '密码' : (currentLang === 'en' ? 'Password' : '비밀번호')}">
-            </div>
-            <button onclick="checkMyQuestion()" style="width:100%;padding:12px;background:var(--text-primary);color:white;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;border:none;">
-              <i class="fas fa-search"></i>
-              ${currentLang === 'zh' ? '查看回复' : (currentLang === 'en' ? 'Check Reply' : '답변 확인')}
-            </button>
-            <div id="sq-check-result" style="margin-top:10px;"></div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
 }
 
 function toggleFaq(idx) {
@@ -1322,7 +1233,6 @@ function toggleFaq(idx) {
   const aEl = document.getElementById(`faq-a-${idx}`);
   if (!qEl || !aEl) return;
   const isOpen = aEl.classList.contains('open');
-  // Close all
   document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
   document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('open'));
   if (!isOpen) {

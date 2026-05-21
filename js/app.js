@@ -232,7 +232,10 @@ function renderSchool() {
         <div>
           <div class="screen-hero-title">${t('schoolHeroTitle')}</div>
           <div class="screen-hero-sub">${t('schoolHeroSub').replace(/\\n/g, '<br>')}</div>
-          <div class="screen-hero-badge"><i class="fas fa-medal"></i> ${t('schoolBadge')}</div>
+          <div class="screen-hero-badges">
+            <div class="screen-hero-badge"><i class="fas fa-medal"></i> ${t('schoolBadge')}</div>
+            <div class="screen-hero-badge"><i class="fas fa-medal"></i> ${t('schoolBadgeMoe')}</div>
+          </div>
         </div>
         <img src="assets/characters/안내.png" alt="" class="screen-hero-mascot">
       </div>
@@ -688,6 +691,10 @@ function getYouTubeId(url) {
   return m ? m[1] : null;
 }
 
+function isDirectVideo(url) {
+  return url && /\.(mp4|webm|ogg)(\?|$)/i.test(url);
+}
+
 function openDeptDetail(deptOrId) {
   // 문자열(id) → 기존 DEPARTMENTS 검색 / 객체 → 그대로 사용
   let dept;
@@ -710,7 +717,8 @@ function openDeptDetail(deptOrId) {
 
   // 첫 번째 영상 임베드 + 나머지 목록
   const firstVideo = hasVideos ? videos[0] : null;
-  const firstVideoId = firstVideo ? getYouTubeId(firstVideo.url) : null;
+  const firstIsDirect = firstVideo ? isDirectVideo(firstVideo.url) : false;
+  const firstVideoId = (firstVideo && !firstIsDirect) ? getYouTubeId(firstVideo.url) : null;
 
   const videoListLabel = currentLang === 'zh' ? '更多视频' : (currentLang === 'en' ? 'More Videos' : '더보기 영상');
   const videoSectionLabel = currentLang === 'zh' ? '学科介绍视频' : (currentLang === 'en' ? 'Department Videos' : '학과 소개 영상');
@@ -732,7 +740,16 @@ function openDeptDetail(deptOrId) {
         <div class="title">${videoSectionLabel}</div>
       </div>
       <div class="section-block-body" style="padding:12px;">
-        ${firstVideoId ? `
+        ${firstIsDirect ? `
+          <div class="video-container">
+            <video src="${firstVideo.url}" controls preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;">
+              Your browser does not support video.
+            </video>
+          </div>
+          <div class="video-current-title">
+            <i class="fas fa-play-circle"></i> ${firstVideo.title}
+          </div>
+        ` : firstVideoId ? `
           <div class="video-container">
             <iframe src="https://www.youtube.com/embed/${firstVideoId}?rel=0"
               frameborder="0" allowfullscreen
@@ -754,10 +771,15 @@ function openDeptDetail(deptOrId) {
           <div class="video-list">
             ${videos.map((v, i) => {
               const vid = getYouTubeId(v.url);
+              const direct = isDirectVideo(v.url);
+              const thumbHtml = vid
+                ? `<img src="https://img.youtube.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy">`
+                : `<div style="width:100%;height:100%;background:#1a1a2e;display:flex;align-items:center;justify-content:center;"><i class="fas fa-film" style="color:#fff;font-size:22px;"></i></div>`;
+              const idOrUrl = direct ? v.url : (vid || '');
               return `
-              <div class="video-list-item ${i === 0 ? 'active' : ''}" onclick="switchVideo(this, '${vid}', '${v.title.replace(/'/g, "\\'")}')">
+              <div class="video-list-item ${i === 0 ? 'active' : ''}" onclick="switchVideo(this, '${idOrUrl.replace(/'/g, "\\'")}', '${v.title.replace(/'/g, "\\'")}', ${direct})">
                 <div class="video-list-thumb">
-                  <img src="https://img.youtube.com/vi/${vid}/mqdefault.jpg" alt="" loading="lazy">
+                  ${thumbHtml}
                   <div class="video-list-play"><i class="fas fa-play"></i></div>
                 </div>
                 <div class="video-list-info">
@@ -832,10 +854,9 @@ function renderCampus() {
       </div>
       <div class="section-block-body" style="padding:12px;">
         <div class="video-container">
-          <iframe src="https://www.youtube.com/embed/W5Bvc7ggFM4?rel=0"
-            frameborder="0" allowfullscreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            title="Campus Tour"></iframe>
+          <video src="https://yxxsqqhrjgbdpjodoqrl.supabase.co/storage/v1/object/public/viedos/campus-tour.mp4"
+            controls preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;">
+          </video>
         </div>
       </div>
     </div>
@@ -1196,36 +1217,56 @@ function renderCareer() {
 }
 
 // ==================== 06 Q&A ====================
+let faqActiveTab = 0;
+
 function renderQnA() {
   const body = document.getElementById('body-qna');
   if (!body) return;
 
   body.innerHTML = `
-    <div class="faq-categories">
-      ${FAQ_CATEGORIES.map((cat, catIdx) => `
-        <div class="faq-category">
-          <div class="faq-category-header">${cat.title}</div>
-          <div class="faq-list">
-            ${cat.items.map((item, itemIdx) => {
-              const idx = `${catIdx}-${itemIdx}`;
-              return `
-                <div class="faq-item">
-                  <div class="faq-question" id="faq-q-${idx}" onclick="toggleFaq('${idx}')">
-                    <span class="q-icon">Q</span>
-                    <span class="q-text">${item.q}</span>
-                    <i class="fas fa-chevron-right q-arrow"></i>
-                  </div>
-                  <div class="faq-answer" id="faq-a-${idx}">
-                    <div class="faq-answer-inner">${item.a}</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
+    <div class="faq-tab-grid">
+      ${FAQ_CATEGORIES.map((cat, i) => `
+        <button class="faq-tab-btn ${i === faqActiveTab ? 'active' : ''}" onclick="switchFaqTab(${i})">
+          ${cat.title}
+        </button>
       `).join('')}
     </div>
+    <div class="faq-tab-content">
+      ${renderFaqList(faqActiveTab)}
+    </div>
   `;
+}
+
+function renderFaqList(catIdx) {
+  const cat = FAQ_CATEGORIES[catIdx];
+  return cat.items.map((item, itemIdx) => {
+    const idx = `${catIdx}-${itemIdx}`;
+    return `
+      <div class="faq-item">
+        <div class="faq-question" id="faq-q-${idx}" onclick="toggleFaq('${idx}')">
+          <span class="q-icon">Q</span>
+          <span class="q-text">${item.q}</span>
+          <i class="fas fa-chevron-right q-arrow"></i>
+        </div>
+        <div class="faq-answer" id="faq-a-${idx}">
+          <div class="faq-answer-inner">${item.a}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function switchFaqTab(idx) {
+  faqActiveTab = idx;
+  const content = document.querySelector('.faq-tab-content');
+  if (content) {
+    content.innerHTML = renderFaqList(idx);
+    content.scrollTop = 0;
+    document.getElementById('body-qna').scrollTop = 0;
+  }
+  document.querySelectorAll('.faq-tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === idx);
+  });
 }
 
 function toggleFaq(idx) {
@@ -2610,19 +2651,22 @@ function updateDeptOptions() {
     depts.map(d => `<option value="${d}">${d}</option>`).join('');
 }
 
-function switchVideo(el, videoId, title) {
-  // 메인 플레이어 교체
+function switchVideo(el, idOrUrl, title, isDirect = false) {
   const container = document.querySelector('#body-dept-detail .video-container');
-  if (container && videoId) {
-    container.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?rel=0&autoplay=1"
-      frameborder="0" allowfullscreen
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      title="${title}"></iframe>`;
+  if (container && idOrUrl) {
+    if (isDirect) {
+      container.innerHTML = `<video src="${idOrUrl}" controls autoplay preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;">
+        Your browser does not support video.
+      </video>`;
+    } else {
+      container.innerHTML = `<iframe src="https://www.youtube.com/embed/${idOrUrl}?rel=0&autoplay=1"
+        frameborder="0" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        title="${title}"></iframe>`;
+    }
   }
-  // 현재 제목 업데이트
   const titleEl = document.querySelector('#body-dept-detail .video-current-title');
   if (titleEl) titleEl.innerHTML = `<i class="fas fa-play-circle"></i> ${title}`;
-  // active 상태 변경
   document.querySelectorAll('.video-list-item').forEach(item => item.classList.remove('active'));
   el.classList.add('active');
 }
